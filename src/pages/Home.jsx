@@ -19,9 +19,9 @@ export default function Home({ onOpenQuote, onSelectProduct }) {
 
   return (
     <>
-      <HeroSlider onOpenQuote={onOpenQuote} />
+      <HeroSlider />
       <Marquee />
-      <ProductsSection onSelectProduct={onSelectProduct} />
+      <ProductsSection />
       <AboutSection onOpenQuote={onOpenQuote} />
       <WhyChooseUs />
       <IndustriesSection onSelectIndustry={handleSelectIndustry} />

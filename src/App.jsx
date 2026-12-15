@@ -7,6 +7,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingActions from './components/FloatingActions';
 import QuoteModal from './components/QuoteModal';
+import ScrollToTop from './components/ScrollToTop';
 import { companyInfo } from './data/company';
 
 import Home from './pages/Home';
@@ -42,8 +43,11 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
-        <div className="min-h-screen flex flex-col bg-white text-[#172536]">
-          {/* Single Global Navbar — har page par */}
+        {/* Har page change par top se start */}
+        <ScrollToTop />
+
+        <div className="min-h-screen flex flex-col bg-white text-[#172536] w-full max-w-full overflow-x-clip">
+          {/* Global Navbar */}
           <Navbar />
 
           {/* Page Content */}
@@ -58,45 +62,25 @@ export default function App() {
                   />
                 }
               />
-              <Route path="/about" element={<About onOpenQuote={openQuoteModal} />} />
-              <Route
-                path="/products"
-                element={
-                  <Products
-                    onOpenQuote={openQuoteModal}
-                    onSelectProduct={handleSelectProduct}
-                  />
-                }
-              />
+              <Route path="/about" element={<About />} />
+              <Route path="/products" element={<Products />} />
               <Route
                 path="/products/:slug"
-                element={
-                  <ProductDetail
-                    onOpenQuote={openQuoteModal}
-                    onSelectProduct={handleSelectProduct}
-                  />
-                }
+                element={<ProductDetail onOpenQuote={openQuoteModal} />}
               />
-              <Route
-                path="/certificates"
-                element={<Certificates onOpenQuote={openQuoteModal} />}
-              />
-              <Route
-                path="/contact"
-                element={<Contact onOpenQuote={openQuoteModal} />}
-              />
+              <Route path="/certificates" element={<Certificates />} />
+              <Route path="/contact" element={<Contact />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
 
-          {/* Single Global Footer — har page par */}
+          {/* Global Footer */}
           <Footer
-            onSelectProduct={handleSelectProduct}
             onOpenLegalModal={(title) => setLegalModalTitle(title)}
             onOpenQuote={openQuoteModal}
           />
 
-          {/* Global Floating Actions (WhatsApp, Call, etc.) */}
+          {/* Global Floating Actions */}
           <FloatingActions />
 
           {/* Global Quote Modal */}
@@ -134,7 +118,10 @@ export default function App() {
                   className="relative z-10 max-w-md w-full bg-white border border-[#DCE2EB] rounded-sm overflow-hidden"
                 >
                   <div className="bg-[#123D70] text-white px-5 py-4 flex items-center justify-between border-b-2 border-[#D51F2A]">
-                    <h2 id="legal-modal-title" className="text-base font-bold">
+                    <h2
+                      id="legal-modal-title"
+                      className="text-base font-extrabold"
+                    >
                       {legalModalTitle}
                     </h2>
                     <button
@@ -157,7 +144,7 @@ export default function App() {
                       contact us directly at{' '}
                       <a
                         href={companyInfo.contact.phoneHref}
-                        className="font-mono font-semibold text-[#123D70] hover:text-[#D51F2A]"
+                        className="font-extrabold text-[#123D70] hover:text-[#D51F2A]"
                       >
                         {companyInfo.contact.phoneDisplay}
                       </a>

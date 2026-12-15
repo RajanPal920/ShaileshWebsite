@@ -10,8 +10,11 @@ import {
     CheckCircle2,
     User,
     Mail,
+    FileText,
 } from 'lucide-react';
 import { companyInfo } from '../data/company';
+
+const TARGET_EMAIL = 'info@shaileshpipefittings.com';
 
 // Official WhatsApp brand glyph
 function WhatsAppIcon({ className = 'w-5 h-5' }) {
@@ -33,12 +36,13 @@ const ADDRESS_LINES = [
     'Rakhial, Ahmedabad — 380023, Gujarat, India',
 ];
 
-// Exact address for Google Maps
-const MAP_QUERY = encodeURIComponent(
-    'Shop No 4, Shree Rajeshwar Industrial Estate 2, 1/S Janak Estate, Chakudia Mahadev Road, Rakhial, Ahmedabad, Gujarat 380023'
-);
-const MAP_EMBED_URL = `https://www.google.com/maps?q=${MAP_QUERY}&output=embed`;
-const MAP_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${MAP_QUERY}`;
+// ✅ Exact Google Maps embed for SHAILESH PIPE FITTINGS
+const MAP_EMBED_URL =
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3773.3354077876384!2d72.82226829999999!3d18.960789000000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7cf980220c723%3A0x9cff980bb893cfd8!2sSHAILESH%20PIPE%20FITTINGS!5e0!3m2!1sen!2sin!4v1797332582828!5m2!1sen!2sin';
+
+// Direct Google Maps link using the same place coordinates
+const MAP_DIRECTIONS_URL =
+    'https://www.google.com/maps/dir/?api=1&destination=SHAILESH%20PIPE%20FITTINGS%2C%20Chakudia%20Mahadev%20Road%2C%20Rakhial%2C%20Ahmedabad%2C%20Gujarat%20380023';
 
 export default function Contact() {
     const [form, setForm] = useState({
@@ -55,31 +59,51 @@ export default function Contact() {
         setForm((prev) => ({ ...prev, [name]: value }));
     };
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
+    const buildEmailContent = () => {
+        const subject = encodeURIComponent(
+            `Website Enquiry — ${form.interest || 'General'} | ${form.name || 'Visitor'}`
+        );
 
-        const text = [
-            `*New Enquiry — Shailesh Copper Industries*`,
+        const bodyLines = [
+            'New Enquiry — Shailesh Copper Industries Website',
+            '',
             `Name: ${form.name || '-'}`,
             `Phone: ${form.phone || '-'}`,
             `Email: ${form.email || '-'}`,
-            `Interest: ${form.interest || '-'}`,
-            `Message: ${form.message || '-'}`,
-        ].join('\n');
+            `Product Interest: ${form.interest || '-'}`,
+            '',
+            'Message / Specifications:',
+            form.message || '-',
+            '',
+            '---',
+            'Sent from shailesh website contact form',
+        ];
 
-        const waNumber = (companyInfo.contact.phoneDisplay || '919967950447').replace(
-            /[^0-9]/g,
-            ''
-        );
-        const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+        const body = encodeURIComponent(bodyLines.join('\n'));
+        return { subject, body };
+    };
 
-        window.open(waHref, '_blank', 'noopener,noreferrer');
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        const { subject, body } = buildEmailContent();
+
+        // Gmail web compose URL (opens in new tab)
+        const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+            TARGET_EMAIL
+        )}&su=${subject}&body=${body}`;
+
+        window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
         setSubmitted(true);
     };
 
+    const mailtoHref = (() => {
+        const { subject, body } = buildEmailContent();
+        return `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
+    })();
+
     return (
         <main className="bg-white text-[#172536]">
-            {/* ── HERO / PAGE BANNER (Full Width) ───────────────────── */}
+            {/* ── HERO / PAGE BANNER ───────────────────────────────── */}
             <section className="bg-[#123D70] text-white relative overflow-hidden">
                 <div
                     className="absolute inset-0 pointer-events-none opacity-15"
@@ -130,7 +154,7 @@ export default function Contact() {
 
                     <div className="flex items-center gap-3 mb-4">
                         <span className="w-6 h-[2px] bg-[#D51F2A]" aria-hidden="true" />
-                        <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#DCE5F0] font-semibold">
+                        <span className="font-extrabold text-xs uppercase tracking-[0.18em] text-[#DCE5F0]">
                             Contact
                         </span>
                     </div>
@@ -146,7 +170,7 @@ export default function Contact() {
                 </div>
             </section>
 
-            {/* ── QUICK CONTACT CARDS (Full Width) ──────────────────── */}
+            {/* ── QUICK CONTACT CARDS ───────────────────────────────── */}
             <section className="bg-[#F5F6F8] border-b border-[#DCE2EB]">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -158,10 +182,10 @@ export default function Contact() {
                             <div className="w-11 h-11 flex items-center justify-center bg-[#123D70] rounded-sm">
                                 <Phone className="w-5 h-5 text-white" aria-hidden="true" />
                             </div>
-                            <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#D51F2A] font-semibold">
+                            <p className="mt-5 font-extrabold text-[11px] uppercase tracking-[0.14em] text-[#D51F2A]">
                                 Call Us
                             </p>
-                            <p className="mt-1.5 text-lg font-bold text-[#123D70]">
+                            <p className="mt-1.5 text-lg font-extrabold text-[#123D70]">
                                 +91 9967950447
                             </p>
                             <p className="mt-1 text-xs text-[#4A5B70]">
@@ -169,24 +193,22 @@ export default function Contact() {
                             </p>
                         </a>
 
-                        {/* WhatsApp */}
+                        {/* Email */}
                         <a
-                            href={companyInfo.contact.whatsappHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group bg-white border border-[#DCE2EB] hover:border-[#25D366] rounded-sm p-6 transition-colors"
+                            href={`mailto:${TARGET_EMAIL}`}
+                            className="group bg-white border border-[#DCE2EB] hover:border-[#123D70] rounded-sm p-6 transition-colors"
                         >
-                            <div className="w-11 h-11 flex items-center justify-center bg-[#25D366] rounded-sm">
-                                <WhatsAppIcon className="w-6 h-6 text-white" />
+                            <div className="w-11 h-11 flex items-center justify-center bg-[#123D70] rounded-sm">
+                                <Mail className="w-5 h-5 text-white" aria-hidden="true" />
                             </div>
-                            <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#25D366] font-semibold">
-                                WhatsApp
+                            <p className="mt-5 font-extrabold text-[11px] uppercase tracking-[0.14em] text-[#D51F2A]">
+                                Email Us
                             </p>
-                            <p className="mt-1.5 text-lg font-bold text-[#123D70]">
-                                Chat with Sales
+                            <p className="mt-1.5 text-sm sm:text-base font-extrabold text-[#123D70] break-all">
+                                {TARGET_EMAIL}
                             </p>
                             <p className="mt-1 text-xs text-[#4A5B70]">
-                                Fast response for quotes & documents
+                                Quotations, drawings & documents
                             </p>
                         </a>
 
@@ -200,10 +222,10 @@ export default function Contact() {
                             <div className="w-11 h-11 flex items-center justify-center bg-[#123D70] rounded-sm">
                                 <MapPin className="w-5 h-5 text-white" aria-hidden="true" />
                             </div>
-                            <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#D51F2A] font-semibold">
+                            <p className="mt-5 font-extrabold text-[11px] uppercase tracking-[0.14em] text-[#D51F2A]">
                                 Factory & Office
                             </p>
-                            <p className="mt-1.5 text-sm font-bold text-[#123D70] leading-snug">
+                            <p className="mt-1.5 text-sm font-extrabold text-[#123D70] leading-snug">
                                 Rakhial, Ahmedabad — 380023
                             </p>
                             <p className="mt-1 text-xs text-[#4A5B70]">
@@ -221,7 +243,7 @@ export default function Contact() {
                     <div className="lg:col-span-7">
                         <div className="flex items-center gap-3 mb-3">
                             <span className="w-6 h-[2px] bg-[#D51F2A]" aria-hidden="true" />
-                            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#D51F2A] font-semibold">
+                            <span className="font-extrabold text-xs uppercase tracking-[0.18em] text-[#D51F2A]">
                                 Send an Enquiry
                             </span>
                         </div>
@@ -229,8 +251,9 @@ export default function Contact() {
                             Request a Quotation
                         </h2>
                         <p className="mt-3 text-base text-[#4A5B70] leading-relaxed max-w-xl">
-                            Fill in the details below and we'll get back to you with pricing,
-                            availability, and technical data.
+                            Fill in the details below — clicking "Send Enquiry" will open your
+                            email client (Gmail) pre-filled with your message to{' '}
+                            <strong className="text-[#123D70]">{TARGET_EMAIL}</strong>.
                         </p>
 
                         {submitted ? (
@@ -240,15 +263,27 @@ export default function Contact() {
                                     aria-hidden="true"
                                 />
                                 <div>
-                                    <p className="text-sm font-bold text-[#123D70]">
-                                        Enquiry ready in WhatsApp
+                                    <p className="text-sm font-extrabold text-[#123D70]">
+                                        Email compose window opened
                                     </p>
                                     <p className="mt-1 text-sm text-[#4A5B70] leading-relaxed">
-                                        Your details have been opened in WhatsApp. If the window did not
-                                        open, please call us at{' '}
+                                        Your enquiry details have been prepared in a Gmail compose
+                                        window addressed to{' '}
+                                        <strong className="text-[#123D70]">{TARGET_EMAIL}</strong>.
+                                        Press <strong>Send</strong> in that window to submit.
+                                    </p>
+                                    <p className="mt-2 text-sm text-[#4A5B70] leading-relaxed">
+                                        If the window didn't open,{' '}
+                                        <a
+                                            href={mailtoHref}
+                                            className="font-extrabold text-[#123D70] underline hover:text-[#D51F2A]"
+                                        >
+                                            click here to open your default mail app
+                                        </a>{' '}
+                                        or call us at{' '}
                                         <a
                                             href={companyInfo.contact.phoneHref}
-                                            className="font-mono font-semibold text-[#123D70] hover:text-[#D51F2A]"
+                                            className="font-extrabold text-[#123D70] hover:text-[#D51F2A]"
                                         >
                                             +91 9967950447
                                         </a>
@@ -257,19 +292,29 @@ export default function Contact() {
                                     <button
                                         type="button"
                                         onClick={() => setSubmitted(false)}
-                                        className="mt-4 text-sm font-bold text-[#D51F2A] hover:text-[#123D70] transition-colors"
+                                        className="mt-4 text-sm font-extrabold text-[#D51F2A] hover:text-[#123D70] transition-colors"
                                     >
                                         Send another enquiry
                                     </button>
                                 </div>
                             </div>
                         ) : (
-                            <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+                            <form
+                                onSubmit={handleSubmit}
+                                className="mt-8 bg-[#F5F6F8] border border-[#DCE2EB] rounded-sm p-6 sm:p-8 space-y-5"
+                            >
+                                <div className="flex items-center gap-3 pb-3 border-b border-[#DCE2EB]">
+                                    <FileText className="w-4 h-4 text-[#D51F2A]" aria-hidden="true" />
+                                    <span className="font-extrabold text-xs uppercase tracking-wider text-[#123D70]">
+                                        Enquiry Details
+                                    </span>
+                                </div>
+
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                     <div>
                                         <label
                                             htmlFor="name"
-                                            className="block font-mono text-[11px] uppercase tracking-wider text-[#123D70] font-semibold mb-1.5"
+                                            className="block font-extrabold text-[11px] uppercase tracking-wider text-[#123D70] mb-1.5"
                                         >
                                             Full Name *
                                         </label>
@@ -294,7 +339,7 @@ export default function Contact() {
                                     <div>
                                         <label
                                             htmlFor="phone"
-                                            className="block font-mono text-[11px] uppercase tracking-wider text-[#123D70] font-semibold mb-1.5"
+                                            className="block font-extrabold text-[11px] uppercase tracking-wider text-[#123D70] mb-1.5"
                                         >
                                             Phone *
                                         </label>
@@ -321,9 +366,9 @@ export default function Contact() {
                                     <div>
                                         <label
                                             htmlFor="email"
-                                            className="block font-mono text-[11px] uppercase tracking-wider text-[#123D70] font-semibold mb-1.5"
+                                            className="block font-extrabold text-[11px] uppercase tracking-wider text-[#123D70] mb-1.5"
                                         >
-                                            Email
+                                            Your Email
                                         </label>
                                         <div className="relative">
                                             <Mail
@@ -345,7 +390,7 @@ export default function Contact() {
                                     <div>
                                         <label
                                             htmlFor="interest"
-                                            className="block font-mono text-[11px] uppercase tracking-wider text-[#123D70] font-semibold mb-1.5"
+                                            className="block font-extrabold text-[11px] uppercase tracking-wider text-[#123D70] mb-1.5"
                                         >
                                             Product Interest
                                         </label>
@@ -380,7 +425,7 @@ export default function Contact() {
                                 <div>
                                     <label
                                         htmlFor="message"
-                                        className="block font-mono text-[11px] uppercase tracking-wider text-[#123D70] font-semibold mb-1.5"
+                                        className="block font-extrabold text-[11px] uppercase tracking-wider text-[#123D70] mb-1.5"
                                     >
                                         Message / Specifications
                                     </label>
@@ -395,24 +440,30 @@ export default function Contact() {
                                     />
                                 </div>
 
-                                <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                                <div className="flex flex-col sm:flex-row gap-3 pt-3 border-t border-[#DCE2EB]">
                                     <button
                                         type="submit"
-                                        className="inline-flex items-center justify-center gap-2 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm font-bold px-7 py-3.5 rounded-[4px] transition-colors"
+                                        className="inline-flex items-center justify-center gap-2 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm font-extrabold px-7 py-3.5 rounded-[4px] transition-colors"
                                     >
                                         <Send className="w-4 h-4" aria-hidden="true" />
-                                        <span>Send Enquiry</span>
+                                        <span>Send Enquiry via Email</span>
                                     </button>
                                     <a
                                         href={companyInfo.contact.whatsappHref}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center justify-center gap-2 border border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-white text-sm font-bold px-7 py-3.5 rounded-[4px] transition-colors"
+                                        className="inline-flex items-center justify-center gap-2 border border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-white text-sm font-extrabold px-7 py-3.5 rounded-[4px] transition-colors"
                                     >
                                         <WhatsAppIcon className="w-4 h-4" />
                                         <span>Chat on WhatsApp</span>
                                     </a>
                                 </div>
+
+                                <p className="text-xs text-[#7A8BA0] leading-relaxed">
+                                    By submitting, your email client will open with a pre-filled
+                                    message to <strong>{TARGET_EMAIL}</strong>. You can review and
+                                    send it from there.
+                                </p>
                             </form>
                         )}
                     </div>
@@ -422,7 +473,7 @@ export default function Contact() {
                         <div className="border border-[#DCE2EB] rounded-sm bg-[#F5F6F8] p-7">
                             <div className="flex items-center gap-3 mb-3">
                                 <span className="w-6 h-[2px] bg-[#D51F2A]" aria-hidden="true" />
-                                <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#D51F2A] font-semibold">
+                                <span className="font-extrabold text-xs uppercase tracking-[0.18em] text-[#D51F2A]">
                                     Visit Us
                                 </span>
                             </div>
@@ -452,14 +503,32 @@ export default function Contact() {
                                         aria-hidden="true"
                                     />
                                     <div>
-                                        <p className="font-mono text-[11px] uppercase tracking-wider text-[#123D70] font-semibold">
+                                        <p className="font-extrabold text-[11px] uppercase tracking-wider text-[#123D70]">
                                             Mobile
                                         </p>
                                         <a
                                             href="tel:+919967950447"
-                                            className="text-sm font-bold text-[#123D70] hover:text-[#D51F2A] transition-colors"
+                                            className="text-sm font-extrabold text-[#123D70] hover:text-[#D51F2A] transition-colors"
                                         >
                                             +91 9967950447
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div className="flex items-start gap-3">
+                                    <Mail
+                                        className="w-5 h-5 text-[#D51F2A] shrink-0 mt-0.5"
+                                        aria-hidden="true"
+                                    />
+                                    <div>
+                                        <p className="font-extrabold text-[11px] uppercase tracking-wider text-[#123D70]">
+                                            Email
+                                        </p>
+                                        <a
+                                            href={`mailto:${TARGET_EMAIL}`}
+                                            className="text-sm font-extrabold text-[#123D70] hover:text-[#D51F2A] transition-colors break-all"
+                                        >
+                                            {TARGET_EMAIL}
                                         </a>
                                     </div>
                                 </div>
@@ -470,7 +539,7 @@ export default function Contact() {
                                         aria-hidden="true"
                                     />
                                     <div>
-                                        <p className="font-mono text-[11px] uppercase tracking-wider text-[#123D70] font-semibold">
+                                        <p className="font-extrabold text-[11px] uppercase tracking-wider text-[#123D70]">
                                             Business Hours
                                         </p>
                                         <p className="text-sm text-[#4A5B70]">
@@ -487,7 +556,7 @@ export default function Contact() {
                                 href={MAP_DIRECTIONS_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#123D70] hover:text-[#D51F2A] transition-colors"
+                                className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-[#123D70] hover:text-[#D51F2A] transition-colors"
                             >
                                 <span>Get Directions</span>
                                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -504,7 +573,7 @@ export default function Contact() {
                         <div>
                             <div className="flex items-center gap-3 mb-2">
                                 <span className="w-6 h-[2px] bg-[#D51F2A]" aria-hidden="true" />
-                                <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#D51F2A] font-semibold">
+                                <span className="font-extrabold text-xs uppercase tracking-[0.18em] text-[#D51F2A]">
                                     Location
                                 </span>
                             </div>
@@ -517,7 +586,7 @@ export default function Contact() {
                             href={MAP_DIRECTIONS_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-sm font-bold text-[#123D70] hover:text-[#D51F2A] transition-colors"
+                            className="inline-flex items-center gap-2 text-sm font-extrabold text-[#123D70] hover:text-[#D51F2A] transition-colors"
                         >
                             <span>Open in Google Maps</span>
                             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -526,14 +595,14 @@ export default function Contact() {
 
                     <div className="w-full h-[380px] sm:h-[440px] border border-[#DCE2EB] rounded-sm overflow-hidden bg-[#F5F6F8]">
                         <iframe
-                            title="Shailesh Copper Industries Location — Rakhial, Ahmedabad"
+                            title="SHAILESH PIPE FITTINGS — Rakhial, Ahmedabad"
                             src={MAP_EMBED_URL}
                             width="100%"
                             height="100%"
                             style={{ border: 0 }}
                             allowFullScreen
                             loading="lazy"
-                            referrerPolicy="no-referrer-when-downgrade"
+                            referrerPolicy="strict-origin-when-cross-origin"
                         />
                     </div>
                 </div>
@@ -555,7 +624,7 @@ export default function Contact() {
                     <div className="flex flex-col sm:flex-row gap-3 shrink-0">
                         <a
                             href="tel:+919967950447"
-                            className="inline-flex items-center justify-center gap-2 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm font-bold px-6 py-3.5 rounded-[4px] transition-colors"
+                            className="inline-flex items-center justify-center gap-2 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm font-extrabold px-6 py-3.5 rounded-[4px] transition-colors"
                         >
                             <Phone className="w-4 h-4" aria-hidden="true" />
                             <span>+91 9967950447</span>
@@ -564,7 +633,7 @@ export default function Contact() {
                             href={companyInfo.contact.whatsappHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-2 border border-white/30 hover:border-white text-white text-sm font-bold px-6 py-3.5 rounded-[4px] transition-colors"
+                            className="inline-flex items-center justify-center gap-2 border border-white/30 hover:border-white text-white text-sm font-extrabold px-6 py-3.5 rounded-[4px] transition-colors"
                         >
                             <WhatsAppIcon className="w-4 h-4" />
                             <span>WhatsApp</span>

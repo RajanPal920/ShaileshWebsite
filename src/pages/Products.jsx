@@ -32,11 +32,15 @@ export default function Products() {
             ? products
             : products.filter((p) => getCategory(p) === activeFilter);
 
+    // ✅ Navigate by slug
+    const handleViewDetails = (product) => {
+        navigate(`/products/${product.slug}`);
+    };
+
     return (
         <main className="bg-white text-[#172536]">
-            {/* ── HERO SECTION (Proper Alignment) ───────────────────── */}
+            {/* ── HERO SECTION ─────────────────────────────────────── */}
             <section className="bg-[#123D70] text-white relative overflow-hidden">
-                {/* Subtle architectural grid */}
                 <div
                     className="absolute inset-0 pointer-events-none opacity-15"
                     aria-hidden="true"
@@ -74,7 +78,6 @@ export default function Products() {
                 </div>
 
                 <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
-                    {/* Back to Home — separate block, proper spacing */}
                     <div className="mb-8">
                         <Link
                             to="/"
@@ -85,20 +88,17 @@ export default function Products() {
                         </Link>
                     </div>
 
-                    {/* Eyebrow */}
                     <div className="flex items-center gap-3 mb-4">
                         <span className="w-6 h-[2px] bg-[#D51F2A]" aria-hidden="true" />
-                        <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#DCE5F0] font-semibold">
+                        <span className="font-extrabold text-xs uppercase tracking-[0.18em] text-[#DCE5F0]">
                             Products
                         </span>
                     </div>
 
-                    {/* Title */}
                     <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-black uppercase tracking-[-0.025em] leading-[1.05] text-white max-w-4xl">
                         Copper Product Range
                     </h1>
 
-                    {/* Subtitle */}
                     <p className="mt-5 text-base sm:text-lg text-[#C7D4E5] max-w-2xl leading-relaxed">
                         Precision-engineered copper pipes, fittings, AC lines, and medical gas
                         pipeline systems — manufactured to international quality standards.
@@ -106,7 +106,7 @@ export default function Products() {
                 </div>
             </section>
 
-            {/* ── TRUST STRIP ─────────────────────────────────────────── */}
+            {/* ── TRUST STRIP ───────────────────────────────────────── */}
             <section className="bg-[#F5F6F8] border-b border-[#DCE2EB]">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center sm:text-left">
@@ -120,7 +120,7 @@ export default function Products() {
                                 className="flex items-center justify-center sm:justify-start gap-2.5"
                             >
                                 <Icon className="w-4 h-4 text-[#D51F2A] shrink-0" aria-hidden="true" />
-                                <span className="text-sm font-semibold text-[#123D70]">
+                                <span className="text-sm font-extrabold text-[#123D70]">
                                     {label}
                                 </span>
                             </div>
@@ -129,7 +129,7 @@ export default function Products() {
                 </div>
             </section>
 
-            {/* ── FILTER TABS ─────────────────────────────────────────── */}
+            {/* ── FILTER TABS ───────────────────────────────────────── */}
             <section className="pt-10 lg:pt-14">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#DCE2EB]">
@@ -141,7 +141,7 @@ export default function Products() {
                                         key={filter}
                                         type="button"
                                         onClick={() => setActiveFilter(filter)}
-                                        className={`px-4 py-2 text-sm font-bold rounded-[4px] border transition-colors ${isActive
+                                        className={`px-4 py-2 text-sm font-extrabold rounded-[4px] border transition-colors ${isActive
                                                 ? 'bg-[#123D70] border-[#123D70] text-white'
                                                 : 'bg-white border-[#DCE2EB] text-[#123D70] hover:border-[#123D70]'
                                             }`}
@@ -152,20 +152,20 @@ export default function Products() {
                             })}
                         </div>
 
-                        <span className="font-mono text-xs text-[#4A5B70]">
+                        <span className="font-extrabold text-xs text-[#4A5B70] uppercase tracking-wider">
                             Showing {visibleProducts.length} of {products.length} products
                         </span>
                     </div>
                 </div>
             </section>
 
-            {/* ── PRODUCT CARDS GRID ──────────────────────────────────── */}
+            {/* ── PRODUCT CARDS GRID ────────────────────────────────── */}
             <section className="py-10 lg:py-14">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
                         {visibleProducts.map((product, idx) => (
                             <motion.article
-                                key={product.id}
+                                key={product.slug}
                                 initial={
                                     prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }
                                 }
@@ -176,7 +176,8 @@ export default function Products() {
                                     delay: prefersReducedMotion ? 0 : Math.min(idx * 0.05, 0.3),
                                     ease: [0.22, 1, 0.36, 1],
                                 }}
-                                className="group flex flex-col border border-[#DCE2EB] hover:border-[#123D70] bg-white rounded-sm overflow-hidden transition-colors duration-300"
+                                onClick={() => handleViewDetails(product)}
+                                className="group flex flex-col border border-[#DCE2EB] hover:border-[#123D70] bg-white rounded-sm overflow-hidden transition-colors duration-300 cursor-pointer"
                             >
                                 {/* Image */}
                                 <div className="relative h-56 sm:h-60 bg-[#0B284D] overflow-hidden">
@@ -187,10 +188,10 @@ export default function Products() {
                                         className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                                     />
                                     <div className="absolute top-4 left-4 flex items-center gap-2">
-                                        <span className="font-mono text-xs font-semibold px-2.5 py-1 bg-[#123D70] text-white tracking-wider">
+                                        <span className="font-extrabold text-xs px-2.5 py-1 bg-[#123D70] text-white tracking-wider">
                                             {product.code}
                                         </span>
-                                        <span className="font-mono text-[11px] font-medium px-2.5 py-1 bg-white text-[#123D70] border border-[#DCE2EB]">
+                                        <span className="font-extrabold text-[11px] px-2.5 py-1 bg-white text-[#123D70] border border-[#DCE2EB]">
                                             {getCategory(product)}
                                         </span>
                                     </div>
@@ -199,17 +200,16 @@ export default function Products() {
                                 {/* Body */}
                                 <div className="flex-1 p-6 flex flex-col justify-between bg-[#F5F6F8]">
                                     <div>
-                                        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D51F2A] font-semibold">
+                                        <span className="font-extrabold text-[11px] uppercase tracking-[0.14em] text-[#D51F2A]">
                                             {product.shortTag}
                                         </span>
                                         <h2 className="mt-1.5 text-xl font-bold text-[#123D70] tracking-tight">
                                             {product.name}
                                         </h2>
                                         <p className="mt-2.5 text-sm text-[#4A5B70] leading-relaxed line-clamp-3">
-                                            {product.description}
+                                            {product.shortDescription || product.description}
                                         </p>
 
-                                        {/* Application tags */}
                                         <div className="mt-4 flex flex-wrap gap-2">
                                             {product.applications.slice(0, 3).map((app) => (
                                                 <span
@@ -222,12 +222,14 @@ export default function Products() {
                                         </div>
                                     </div>
 
-                                    {/* Action Footer — View Details + Enquire */}
                                     <div className="mt-6 pt-4 border-t border-[#DCE2EB] flex items-center justify-between gap-2">
                                         <button
                                             type="button"
-                                            onClick={() => navigate(`/products/${product.id}`)}
-                                            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#123D70] hover:text-[#D51F2A] transition-colors"
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                handleViewDetails(product);
+                                            }}
+                                            className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#123D70] hover:text-[#D51F2A] transition-colors"
                                         >
                                             <span>View Details</span>
                                             <ArrowRight
@@ -238,7 +240,8 @@ export default function Products() {
 
                                         <Link
                                             to="/contact"
-                                            className="text-xs font-mono font-semibold text-[#4A5B70] hover:text-[#D51F2A] transition-colors uppercase tracking-wider"
+                                            onClick={(e) => e.stopPropagation()}
+                                            className="text-xs font-extrabold text-[#4A5B70] hover:text-[#D51F2A] transition-colors uppercase tracking-wider"
                                         >
                                             Enquire →
                                         </Link>
@@ -250,7 +253,7 @@ export default function Products() {
                 </div>
             </section>
 
-            {/* ── BOTTOM CTA BANNER ───────────────────────────────────── */}
+            {/* ── BOTTOM CTA BANNER ─────────────────────────────────── */}
             <section className="bg-[#0B284D] text-white py-14 lg:py-16">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
                     <div>
@@ -266,14 +269,14 @@ export default function Products() {
                     <div className="flex flex-col sm:flex-row gap-3 shrink-0">
                         <Link
                             to="/contact"
-                            className="inline-flex items-center justify-center gap-2 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm font-bold px-6 py-3.5 rounded-[4px] transition-colors"
+                            className="inline-flex items-center justify-center gap-2 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm font-extrabold px-6 py-3.5 rounded-[4px] transition-colors"
                         >
                             <span>Request a Quote</span>
                             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                         </Link>
                         <a
                             href={companyInfo.contact.phoneHref}
-                            className="inline-flex items-center justify-center gap-2 border border-white/30 hover:border-white text-white text-sm font-bold px-6 py-3.5 rounded-[4px] transition-colors"
+                            className="inline-flex items-center justify-center gap-2 border border-white/30 hover:border-white text-white text-sm font-extrabold px-6 py-3.5 rounded-[4px] transition-colors"
                         >
                             <Phone className="w-4 h-4" aria-hidden="true" />
                             <span>{companyInfo.contact.phoneDisplay}</span>

@@ -86,9 +86,9 @@ export default function Footer({ onOpenLegalModal }) {
             </h3>
             <ul className="mt-5 space-y-3">
               {products.map((product) => (
-                <li key={product.id}>
+                <li key={product.slug}>
                   <Link
-                    to={`/products/${product.id}`}
+                    to={`/products/${product.slug}`}
                     className="text-left text-sm sm:text-[15px] font-semibold text-[#DCE5F0] hover:text-white inline-flex items-center gap-2 transition-colors"
                   >
                     <span
@@ -156,25 +156,37 @@ export default function Footer({ onOpenLegalModal }) {
 
       {/* Bottom Copyright & Legal Bar */}
       <div className="bg-[#0B284D] border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#B6C7DC]">
-          <p className="font-semibold">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#B6C7DC]">
+          <p className="font-semibold text-center md:text-left">
             &copy; {currentYear} {companyInfo.name}. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
+
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             <button
               type="button"
               onClick={() => onOpenLegalModal?.('Privacy Policy')}
-              className="font-extrabold uppercase tracking-wider hover:text-white transition-colors"
+              className="font-semibold uppercase tracking-wider hover:text-white transition-colors"
             >
               Privacy Policy
             </button>
             <button
               type="button"
               onClick={() => onOpenLegalModal?.('Terms of Service')}
-              className="font-extrabold uppercase tracking-wider hover:text-white transition-colors"
+              className="font-semibold uppercase tracking-wider hover:text-white transition-colors"
             >
               Terms
             </button>
+            <span className="hidden sm:inline text-white/20" aria-hidden="true">
+              |
+            </span>
+            <a
+              href="https://sunmargindia.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold uppercase tracking-wider text-[#B6C7DC] hover:text-[#D51F2A] transition-colors"
+            >
+              SEO &amp; Design by SunMargIndia
+            </a>
           </div>
         </div>
       </div>
