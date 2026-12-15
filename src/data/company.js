@@ -29,7 +29,7 @@ export const companyInfo = {
     { label: 'Home', href: '#home' },
     { label: 'About Us', href: '#about' },
     { label: 'Products', href: '#products' },
-    { label: 'Industries', href: '#industries' },
+    { label: 'Certificates', href: '#certificates' },
     { label: 'Contact', href: '#contact' },
   ],
 };

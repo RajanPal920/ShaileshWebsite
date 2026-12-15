@@ -8,8 +8,6 @@ const ROUTE_MAP = {
   '#home': '/',
   '#about': '/about',
   '#products': '/products',
-  '#product': '/products',
-  '#industries': '/products',
   '#certificates': '/certificates',
   '#contact': '/contact',
 };
