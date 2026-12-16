@@ -33,17 +33,19 @@ const resolveRoute = (href) => {
 export default function HeroSlider() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isUserPaused, setIsUserPaused] = useState(false);
-  const [isHoveredOrFocused, setIsHoveredOrFocused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const touchStartRef = useRef({ x: 0, y: 0 });
   const prefersReducedMotion = useReducedMotion();
   const navigate = useNavigate();
 
   const totalSlides = heroSlides.length;
   const activeSlide = heroSlides[currentIndex];
-  const isPlaying = !isUserPaused && !isHoveredOrFocused;
+
+  const isPlaying = !isUserPaused && !isHovered && totalSlides > 1;
 
   // Preload remaining images
   useEffect(() => {
+    if (totalSlides <= 1) return;
     const timers = heroSlides.slice(1).map((slide, idx) =>
       setTimeout(() => {
         const img = new Image();
@@ -51,10 +53,11 @@ export default function HeroSlider() {
       }, (idx + 1) * 350)
     );
     return () => timers.forEach(clearTimeout);
-  }, []);
+  }, [totalSlides]);
 
   const goToSlide = useCallback(
     (index) => {
+      if (totalSlides <= 0) return;
       setCurrentIndex(((index % totalSlides) + totalSlides) % totalSlides);
     },
     [totalSlides]
@@ -70,14 +73,23 @@ export default function HeroSlider() {
 
   // Autoplay
   useEffect(() => {
-    if (!isPlaying || prefersReducedMotion) return;
+    if (!isPlaying) return;
 
     const timer = setTimeout(() => {
       setCurrentIndex((prev) => (prev + 1) % totalSlides);
     }, AUTOPLAY_DURATION_MS);
 
     return () => clearTimeout(timer);
-  }, [isPlaying, currentIndex, totalSlides, prefersReducedMotion]);
+  }, [isPlaying, currentIndex, totalSlides]);
+
+  // Touch devices par hover stuck na ho
+  useEffect(() => {
+    const handleTouchEnd = () => {
+      setIsHovered(false);
+    };
+    window.addEventListener('touchend', handleTouchEnd);
+    return () => window.removeEventListener('touchend', handleTouchEnd);
+  }, []);
 
   const handleKeyDown = (e) => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
@@ -109,6 +121,8 @@ export default function HeroSlider() {
     navigate(resolveRoute(href));
   };
 
+  if (!activeSlide) return null;
+
   return (
     <section
       id="home"
@@ -117,14 +131,8 @@ export default function HeroSlider() {
       aria-roledescription="carousel"
       aria-label="Cinematic Copper World Showcase"
       onKeyDown={handleKeyDown}
-      onMouseEnter={() => setIsHoveredOrFocused(true)}
-      onMouseLeave={() => setIsHoveredOrFocused(false)}
-      onFocusCapture={() => setIsHoveredOrFocused(true)}
-      onBlurCapture={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) {
-          setIsHoveredOrFocused(false);
-        }
-      }}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       className="relative w-full h-[72vh] min-h-[520px] md:h-[78vh] md:min-h-[580px] lg:h-[calc(100vh-108px)] lg:min-h-[580px] lg:max-h-[840px] bg-[#0B1B2B] overflow-hidden select-none focus:outline-none"
@@ -150,7 +158,7 @@ export default function HeroSlider() {
             decoding="async"
             initial={
               prefersReducedMotion
-                ? false
+                ? { scale: 1 }
                 : {
                   scale: 1.06,
                   x: activeSlide.drift?.xFrom ?? 0,
@@ -159,7 +167,7 @@ export default function HeroSlider() {
             }
             animate={
               prefersReducedMotion
-                ? { scale: 1.0 }
+                ? { scale: 1 }
                 : { scale: 1.0, x: 0, y: 0 }
             }
             transition={
@@ -173,14 +181,18 @@ export default function HeroSlider() {
         </motion.div>
       </AnimatePresence>
 
-      {/* Dark Scrim Overlay — matches reference screenshot */}
+      {/* Light Scrim Overlay — image clearly visible */}
       <div
-        className="absolute inset-0 z-[1] bg-black/55 pointer-events-none"
+        className="absolute inset-0 z-[1] pointer-events-none"
         aria-hidden="true"
+        style={{
+          background:
+            'linear-gradient(to bottom, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.10) 35%, rgba(0,0,0,0.28) 70%, rgba(0,0,0,0.55) 100%)',
+        }}
       />
 
       {/* Centered Hero Content */}
-      <div className="relative z-10 max-w-5xl w-full h-full mx-auto px-5 sm:px-8 flex flex-col items-center justify-center text-center pb-8">
+      <div className="relative z-10 max-w-6xl w-full h-full mx-auto px-5 sm:px-8 flex flex-col items-center justify-center text-center pb-8">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeSlide.id}
@@ -189,8 +201,12 @@ export default function HeroSlider() {
             exit={{ opacity: 0 }}
             transition={{ duration: prefersReducedMotion ? 0.1 : 0.25 }}
             className="flex flex-col items-center"
+            style={{
+              textShadow:
+                '0 2px 12px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.8)',
+            }}
           >
-            {/* Eyebrow / Small top text */}
+            {/* Eyebrow */}
             <motion.p
               initial={
                 prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }
@@ -201,12 +217,12 @@ export default function HeroSlider() {
                 delay: 0.05,
                 ease: EASE_CINEMATIC,
               }}
-              className="font-mono text-xs sm:text-sm md:text-[15px] uppercase tracking-[0.22em] font-semibold text-white/90 mb-2 sm:mb-3"
+              className="font-mono text-xs sm:text-sm md:text-[15px] uppercase tracking-[0.22em] font-semibold text-white/90 mb-3 sm:mb-4"
             >
               {activeSlide.category}
             </motion.p>
 
-            {/* Main Headline — Centered Bold */}
+            {/* Headline — BADA + logo colors (pehla word navy, baaki red) */}
             <motion.h1
               initial={
                 prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 24 }
@@ -217,9 +233,31 @@ export default function HeroSlider() {
                 delay: 0.12,
                 ease: EASE_CINEMATIC,
               }}
-              className="font-display text-3xl sm:text-5xl lg:text-[3.6rem] xl:text-[4rem] font-extrabold uppercase tracking-tight leading-[1.08] text-white max-w-4xl"
+              className="font-display text-4xl sm:text-6xl lg:text-[4.5rem] xl:text-[5rem] font-extrabold uppercase tracking-tight leading-[1.05] max-w-5xl"
             >
-              {activeSlide.headline}
+              {String(activeSlide.headline)
+                .split(' ')
+                .map((word, i) => {
+                  const isFirst = i === 0;
+                  return (
+                    <span
+                      key={`${word}-${i}`}
+                      className={
+                        isFirst ? 'text-[#123D70]' : 'text-[#D51F2A]'
+                      }
+                      style={{
+                        textShadow:
+                          '0 2px 12px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.8)',
+                      }}
+                    >
+                      {word}
+                      {i <
+                        String(activeSlide.headline).split(' ').length - 1
+                        ? ' '
+                        : ''}
+                    </span>
+                  );
+                })}
             </motion.h1>
 
             {/* Description */}
@@ -233,12 +271,12 @@ export default function HeroSlider() {
                 delay: 0.24,
                 ease: EASE_CINEMATIC,
               }}
-              className="mt-4 sm:mt-5 text-base sm:text-lg md:text-xl font-normal text-white/90 leading-relaxed max-w-2xl"
+              className="mt-5 sm:mt-6 text-base sm:text-lg md:text-xl font-normal text-white/90 leading-relaxed max-w-2xl"
             >
               {activeSlide.description}
             </motion.p>
 
-            {/* CTA Button — Centered, reference style */}
+            {/* CTA */}
             <motion.div
               initial={
                 prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }
@@ -249,7 +287,7 @@ export default function HeroSlider() {
                 delay: 0.36,
                 ease: EASE_CINEMATIC,
               }}
-              className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3"
+              className="mt-8 sm:mt-9 flex flex-wrap items-center justify-center gap-3"
             >
               {activeSlide.cta && (
                 <button
@@ -266,7 +304,9 @@ export default function HeroSlider() {
                   type="button"
                   onClick={() =>
                     navigate(
-                      resolveRoute(activeSlide.secondaryActionHref || '/contact')
+                      resolveRoute(
+                        activeSlide.secondaryActionHref || '/contact'
+                      )
                     )
                   }
                   className="inline-flex items-center justify-center bg-white/10 hover:bg-white hover:text-[#123D70] text-white border border-white/70 text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] px-7 sm:px-8 py-3.5 rounded-[2px] transition-colors duration-200 backdrop-blur-sm"
@@ -299,7 +339,7 @@ export default function HeroSlider() {
         <ChevronRight className="w-8 h-8 stroke-[1.5]" aria-hidden="true" />
       </button>
 
-      {/* Mobile left/right arrows (small, overlaid) */}
+      {/* Mobile Arrows */}
       <div className="sm:hidden absolute inset-x-3 top-1/2 -translate-y-1/2 z-20 flex items-center justify-between pointer-events-none">
         <button
           type="button"

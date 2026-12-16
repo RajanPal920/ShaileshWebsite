@@ -16,7 +16,6 @@ import { companyInfo } from '../data/company';
 
 const TARGET_EMAIL = 'info@shaileshpipefittings.com';
 
-// Official WhatsApp brand glyph
 function WhatsAppIcon({ className = 'w-5 h-5' }) {
     return (
         <svg
@@ -36,11 +35,9 @@ const ADDRESS_LINES = [
     'Rakhial, Ahmedabad — 380023, Gujarat, India',
 ];
 
-// ✅ Exact Google Maps embed for SHAILESH PIPE FITTINGS
 const MAP_EMBED_URL =
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3773.3354077876384!2d72.82226829999999!3d18.960789000000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7cf980220c723%3A0x9cff980bb893cfd8!2sSHAILESH%20PIPE%20FITTINGS!5e0!3m2!1sen!2sin!4v1797332582828!5m2!1sen!2sin';
 
-// Direct Google Maps link using the same place coordinates
 const MAP_DIRECTIONS_URL =
     'https://www.google.com/maps/dir/?api=1&destination=SHAILESH%20PIPE%20FITTINGS%2C%20Chakudia%20Mahadev%20Road%2C%20Rakhial%2C%20Ahmedabad%2C%20Gujarat%20380023';
 
@@ -87,7 +84,6 @@ export default function Contact() {
         e.preventDefault();
         const { subject, body } = buildEmailContent();
 
-        // Gmail web compose URL (opens in new tab)
         const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
             TARGET_EMAIL
         )}&su=${subject}&body=${body}`;
@@ -103,7 +99,6 @@ export default function Contact() {
 
     return (
         <main className="bg-white text-[#172536]">
-            {/* ── HERO / PAGE BANNER ───────────────────────────────── */}
             <section className="bg-[#123D70] text-white relative overflow-hidden">
                 <div
                     className="absolute inset-0 pointer-events-none opacity-15"
@@ -141,7 +136,7 @@ export default function Contact() {
                     </svg>
                 </div>
 
-                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
+                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-36 sm:py-48 lg:py-56">
                     <div className="mb-8">
                         <Link
                             to="/"
@@ -159,8 +154,9 @@ export default function Contact() {
                         </span>
                     </div>
 
-                    <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-black uppercase tracking-[-0.025em] leading-[1.05] text-white max-w-4xl">
-                        Get in Touch
+                    <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-black uppercase tracking-[-0.025em] leading-[1.05] max-w-4xl">
+                        <span className="text-white">Get in</span>{' '}
+                        <span className="text-[#D51F2A]">Touch</span>
                     </h1>
 
                     <p className="mt-5 text-base sm:text-lg text-[#C7D4E5] max-w-2xl leading-relaxed">
@@ -177,9 +173,9 @@ export default function Contact() {
                         {/* Phone */}
                         <a
                             href={companyInfo.contact.phoneHref}
-                            className="group bg-white border border-[#DCE2EB] hover:border-[#123D70] rounded-sm p-6 transition-colors"
+                            className="group bg-white border border-[#DCE2EB] hover:border-[#123D70] rounded-2xl p-6 transition-colors shadow-sm hover:shadow-md"
                         >
-                            <div className="w-11 h-11 flex items-center justify-center bg-[#123D70] rounded-sm">
+                            <div className="w-11 h-11 flex items-center justify-center bg-[#123D70] rounded-lg">
                                 <Phone className="w-5 h-5 text-white" aria-hidden="true" />
                             </div>
                             <p className="mt-5 font-extrabold text-[11px] uppercase tracking-[0.14em] text-[#D51F2A]">
@@ -196,9 +192,9 @@ export default function Contact() {
                         {/* Email */}
                         <a
                             href={`mailto:${TARGET_EMAIL}`}
-                            className="group bg-white border border-[#DCE2EB] hover:border-[#123D70] rounded-sm p-6 transition-colors"
+                            className="group bg-white border border-[#DCE2EB] hover:border-[#123D70] rounded-2xl p-6 transition-colors shadow-sm hover:shadow-md"
                         >
-                            <div className="w-11 h-11 flex items-center justify-center bg-[#123D70] rounded-sm">
+                            <div className="w-11 h-11 flex items-center justify-center bg-[#123D70] rounded-lg">
                                 <Mail className="w-5 h-5 text-white" aria-hidden="true" />
                             </div>
                             <p className="mt-5 font-extrabold text-[11px] uppercase tracking-[0.14em] text-[#D51F2A]">
@@ -217,9 +213,9 @@ export default function Contact() {
                             href={MAP_DIRECTIONS_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group bg-white border border-[#DCE2EB] hover:border-[#123D70] rounded-sm p-6 transition-colors"
+                            className="group bg-white border border-[#DCE2EB] hover:border-[#123D70] rounded-2xl p-6 transition-colors shadow-sm hover:shadow-md"
                         >
-                            <div className="w-11 h-11 flex items-center justify-center bg-[#123D70] rounded-sm">
+                            <div className="w-11 h-11 flex items-center justify-center bg-[#123D70] rounded-lg">
                                 <MapPin className="w-5 h-5 text-white" aria-hidden="true" />
                             </div>
                             <p className="mt-5 font-extrabold text-[11px] uppercase tracking-[0.14em] text-[#D51F2A]">
@@ -257,7 +253,7 @@ export default function Contact() {
                         </p>
 
                         {submitted ? (
-                            <div className="mt-8 p-6 border border-[#25D366] bg-[#F0FDF4] rounded-sm flex items-start gap-3">
+                            <div className="mt-8 p-6 border border-[#25D366] bg-[#F0FDF4] rounded-2xl flex items-start gap-3 shadow-sm">
                                 <CheckCircle2
                                     className="w-5 h-5 text-[#25D366] shrink-0 mt-0.5"
                                     aria-hidden="true"
@@ -301,7 +297,7 @@ export default function Contact() {
                         ) : (
                             <form
                                 onSubmit={handleSubmit}
-                                className="mt-8 bg-[#F5F6F8] border border-[#DCE2EB] rounded-sm p-6 sm:p-8 space-y-5"
+                                className="mt-8 bg-[#F5F6F8] border border-[#DCE2EB] rounded-2xl p-6 sm:p-8 space-y-5 shadow-sm"
                             >
                                 <div className="flex items-center gap-3 pb-3 border-b border-[#DCE2EB]">
                                     <FileText className="w-4 h-4 text-[#D51F2A]" aria-hidden="true" />
@@ -331,7 +327,7 @@ export default function Contact() {
                                                 value={form.name}
                                                 onChange={handleChange}
                                                 placeholder="Your name"
-                                                className="w-full pl-9 pr-4 py-3 border border-[#DCE2EB] rounded-sm text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10 transition-all"
+                                                className="w-full pl-9 pr-4 py-3 border border-[#DCE2EB] rounded-lg text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10 transition-all"
                                             />
                                         </div>
                                     </div>
@@ -356,7 +352,7 @@ export default function Contact() {
                                                 value={form.phone}
                                                 onChange={handleChange}
                                                 placeholder="+91 9XXXXXXXXX"
-                                                className="w-full pl-9 pr-4 py-3 border border-[#DCE2EB] rounded-sm text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10 transition-all"
+                                                className="w-full pl-9 pr-4 py-3 border border-[#DCE2EB] rounded-lg text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10 transition-all"
                                             />
                                         </div>
                                     </div>
@@ -382,7 +378,7 @@ export default function Contact() {
                                                 value={form.email}
                                                 onChange={handleChange}
                                                 placeholder="you@company.com"
-                                                className="w-full pl-9 pr-4 py-3 border border-[#DCE2EB] rounded-sm text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10 transition-all"
+                                                className="w-full pl-9 pr-4 py-3 border border-[#DCE2EB] rounded-lg text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10 transition-all"
                                             />
                                         </div>
                                     </div>
@@ -399,7 +395,7 @@ export default function Contact() {
                                             name="interest"
                                             value={form.interest}
                                             onChange={handleChange}
-                                            className="w-full px-4 py-3 border border-[#DCE2EB] rounded-sm text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10 transition-all"
+                                            className="w-full px-4 py-3 border border-[#DCE2EB] rounded-lg text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10 transition-all"
                                         >
                                             <option value="">Select a product</option>
                                             <option value="Copper Pipe">Copper Pipe</option>
@@ -436,14 +432,14 @@ export default function Contact() {
                                         value={form.message}
                                         onChange={handleChange}
                                         placeholder="Share dimensions, grade, quantity, or drawing notes..."
-                                        className="w-full px-4 py-3 border border-[#DCE2EB] rounded-sm text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10 transition-all resize-y"
+                                        className="w-full px-4 py-3 border border-[#DCE2EB] rounded-lg text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10 transition-all resize-y"
                                     />
                                 </div>
 
                                 <div className="flex flex-col sm:flex-row gap-3 pt-3 border-t border-[#DCE2EB]">
                                     <button
                                         type="submit"
-                                        className="inline-flex items-center justify-center gap-2 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm font-extrabold px-7 py-3.5 rounded-[4px] transition-colors"
+                                        className="inline-flex items-center justify-center gap-2 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm font-extrabold px-7 py-3.5 rounded-lg transition-colors"
                                     >
                                         <Send className="w-4 h-4" aria-hidden="true" />
                                         <span>Send Enquiry via Email</span>
@@ -452,7 +448,7 @@ export default function Contact() {
                                         href={companyInfo.contact.whatsappHref}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center justify-center gap-2 border border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-white text-sm font-extrabold px-7 py-3.5 rounded-[4px] transition-colors"
+                                        className="inline-flex items-center justify-center gap-2 border border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-white text-sm font-extrabold px-7 py-3.5 rounded-lg transition-colors"
                                     >
                                         <WhatsAppIcon className="w-4 h-4" />
                                         <span>Chat on WhatsApp</span>
@@ -470,7 +466,7 @@ export default function Contact() {
 
                     {/* Right: Address & Details */}
                     <div className="lg:col-span-5">
-                        <div className="border border-[#DCE2EB] rounded-sm bg-[#F5F6F8] p-7">
+                        <div className="border border-[#DCE2EB] rounded-2xl bg-[#F5F6F8] p-7 shadow-sm">
                             <div className="flex items-center gap-3 mb-3">
                                 <span className="w-6 h-[2px] bg-[#D51F2A]" aria-hidden="true" />
                                 <span className="font-extrabold text-xs uppercase tracking-[0.18em] text-[#D51F2A]">
@@ -593,7 +589,7 @@ export default function Contact() {
                         </a>
                     </div>
 
-                    <div className="w-full h-[380px] sm:h-[440px] border border-[#DCE2EB] rounded-sm overflow-hidden bg-[#F5F6F8]">
+                    <div className="w-full h-[380px] sm:h-[440px] border border-[#DCE2EB] rounded-2xl overflow-hidden bg-[#F5F6F8] shadow-sm">
                         <iframe
                             title="SHAILESH PIPE FITTINGS — Rakhial, Ahmedabad"
                             src={MAP_EMBED_URL}
@@ -624,7 +620,7 @@ export default function Contact() {
                     <div className="flex flex-col sm:flex-row gap-3 shrink-0">
                         <a
                             href="tel:+919967950447"
-                            className="inline-flex items-center justify-center gap-2 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm font-extrabold px-6 py-3.5 rounded-[4px] transition-colors"
+                            className="inline-flex items-center justify-center gap-2 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm font-extrabold px-6 py-3.5 rounded-lg transition-colors"
                         >
                             <Phone className="w-4 h-4" aria-hidden="true" />
                             <span>+91 9967950447</span>
@@ -633,7 +629,7 @@ export default function Contact() {
                             href={companyInfo.contact.whatsappHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-2 border border-white/30 hover:border-white text-white text-sm font-extrabold px-6 py-3.5 rounded-[4px] transition-colors"
+                            className="inline-flex items-center justify-center gap-2 border border-white/30 hover:border-white text-white text-sm font-extrabold px-6 py-3.5 rounded-lg transition-colors"
                         >
                             <WhatsAppIcon className="w-4 h-4" />
                             <span>WhatsApp</span>

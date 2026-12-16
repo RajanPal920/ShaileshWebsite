@@ -7,7 +7,7 @@ import { Globe } from 'lucide-react';
  */
 export default function CountryFlag({ code, country }) {
   const cls =
-    'w-8 h-[22px] rounded-[2px] border border-white/25 shrink-0 shadow-none overflow-hidden';
+    'w-8 h-[22px] rounded-md border border-white/25 shrink-0 shadow-none overflow-hidden';
 
   switch (code) {
     // Middle East & Gulf

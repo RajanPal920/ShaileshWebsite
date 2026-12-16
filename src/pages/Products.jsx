@@ -32,14 +32,13 @@ export default function Products() {
             ? products
             : products.filter((p) => getCategory(p) === activeFilter);
 
-    // ✅ Navigate by slug
     const handleViewDetails = (product) => {
         navigate(`/products/${product.slug}`);
     };
 
     return (
         <main className="bg-white text-[#172536]">
-            {/* ── HERO SECTION ─────────────────────────────────────── */}
+            {/* ── HERO SECTION (same height as About) ─────────────── */}
             <section className="bg-[#123D70] text-white relative overflow-hidden">
                 <div
                     className="absolute inset-0 pointer-events-none opacity-15"
@@ -77,7 +76,7 @@ export default function Products() {
                     </svg>
                 </div>
 
-                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
+                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 sm:py-36 lg:py-44">
                     <div className="mb-8">
                         <Link
                             to="/"
@@ -95,8 +94,9 @@ export default function Products() {
                         </span>
                     </div>
 
-                    <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-black uppercase tracking-[-0.025em] leading-[1.05] text-white max-w-4xl">
-                        Copper Product Range
+                    <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-black uppercase tracking-[-0.025em] leading-[1.05] max-w-4xl">
+                        <span className="text-white">Copper Product</span>{' '}
+                        <span className="text-[#D51F2A]">Range</span>
                     </h1>
 
                     <p className="mt-5 text-base sm:text-lg text-[#C7D4E5] max-w-2xl leading-relaxed">
@@ -141,9 +141,9 @@ export default function Products() {
                                         key={filter}
                                         type="button"
                                         onClick={() => setActiveFilter(filter)}
-                                        className={`px-4 py-2 text-sm font-extrabold rounded-[4px] border transition-colors ${isActive
-                                                ? 'bg-[#123D70] border-[#123D70] text-white'
-                                                : 'bg-white border-[#DCE2EB] text-[#123D70] hover:border-[#123D70]'
+                                        className={`px-4 py-2 text-sm font-extrabold rounded-lg border transition-colors ${isActive
+                                            ? 'bg-[#123D70] border-[#123D70] text-white'
+                                            : 'bg-white border-[#DCE2EB] text-[#123D70] hover:border-[#123D70]'
                                             }`}
                                     >
                                         {filter}
@@ -177,7 +177,7 @@ export default function Products() {
                                     ease: [0.22, 1, 0.36, 1],
                                 }}
                                 onClick={() => handleViewDetails(product)}
-                                className="group flex flex-col border border-[#DCE2EB] hover:border-[#123D70] bg-white rounded-sm overflow-hidden transition-colors duration-300 cursor-pointer"
+                                className="group flex flex-col border border-[#DCE2EB] hover:border-[#123D70] bg-white rounded-2xl overflow-hidden transition-colors duration-300 cursor-pointer shadow-sm hover:shadow-md"
                             >
                                 {/* Image */}
                                 <div className="relative h-56 sm:h-60 bg-[#0B284D] overflow-hidden">
@@ -188,10 +188,10 @@ export default function Products() {
                                         className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                                     />
                                     <div className="absolute top-4 left-4 flex items-center gap-2">
-                                        <span className="font-extrabold text-xs px-2.5 py-1 bg-[#123D70] text-white tracking-wider">
+                                        <span className="font-extrabold text-xs px-2.5 py-1 bg-[#123D70] text-white tracking-wider rounded-md">
                                             {product.code}
                                         </span>
-                                        <span className="font-extrabold text-[11px] px-2.5 py-1 bg-white text-[#123D70] border border-[#DCE2EB]">
+                                        <span className="font-extrabold text-[11px] px-2.5 py-1 bg-white text-[#123D70] border border-[#DCE2EB] rounded-md">
                                             {getCategory(product)}
                                         </span>
                                     </div>
@@ -214,7 +214,7 @@ export default function Products() {
                                             {product.applications.slice(0, 3).map((app) => (
                                                 <span
                                                     key={app}
-                                                    className="text-[11px] font-medium px-2.5 py-1 rounded-sm border border-[#DCE2EB] text-[#172536] bg-white"
+                                                    className="text-[11px] font-medium px-2.5 py-1 rounded-md border border-[#DCE2EB] text-[#172536] bg-white"
                                                 >
                                                     {app}
                                                 </span>
@@ -269,14 +269,14 @@ export default function Products() {
                     <div className="flex flex-col sm:flex-row gap-3 shrink-0">
                         <Link
                             to="/contact"
-                            className="inline-flex items-center justify-center gap-2 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm font-extrabold px-6 py-3.5 rounded-[4px] transition-colors"
+                            className="inline-flex items-center justify-center gap-2 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm font-extrabold px-6 py-3.5 rounded-lg transition-colors"
                         >
                             <span>Request a Quote</span>
                             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                         </Link>
                         <a
                             href={companyInfo.contact.phoneHref}
-                            className="inline-flex items-center justify-center gap-2 border border-white/30 hover:border-white text-white text-sm font-extrabold px-6 py-3.5 rounded-[4px] transition-colors"
+                            className="inline-flex items-center justify-center gap-2 border border-white/30 hover:border-white text-white text-sm font-extrabold px-6 py-3.5 rounded-lg transition-colors"
                         >
                             <Phone className="w-4 h-4" aria-hidden="true" />
                             <span>{companyInfo.contact.phoneDisplay}</span>

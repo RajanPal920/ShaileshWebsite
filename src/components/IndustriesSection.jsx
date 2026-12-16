@@ -44,7 +44,7 @@ export default function IndustriesSection({ onSelectIndustry }) {
                 delay: prefersReducedMotion ? 0 : idx * 0.05,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="group bg-white border border-[#DCE2EB] hover:border-[#123D70] rounded-sm overflow-hidden flex flex-col transition-colors duration-300"
+              className="group bg-white border border-[#DCE2EB] hover:border-[#123D70] rounded-2xl overflow-hidden flex flex-col transition-colors duration-300 shadow-sm hover:shadow-md"
             >
               {/* Industry Photography */}
               <div className="relative aspect-[16/10] bg-[#0B284D] overflow-hidden">
@@ -54,7 +54,7 @@ export default function IndustriesSection({ onSelectIndustry }) {
                   loading="lazy"
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <div className="absolute top-3 left-3 bg-[#123D70] text-white font-mono text-xs font-semibold px-2.5 py-1 tracking-wider">
+                <div className="absolute top-3 left-3 bg-[#123D70] text-white font-mono text-xs font-semibold px-2.5 py-1 tracking-wider rounded-md">
                   {industry.code}
                 </div>
               </div>

@@ -24,7 +24,7 @@ const pillars = [
     description:
       'Consistent dimensional control across outer diameters, wall gauges, flatness, and section profiles for exact industrial fit.',
     icon: Crosshair,
-    featured: false,
+    featured: true,
   },
   {
     code: '03',
@@ -56,7 +56,7 @@ const pillars = [
     description:
       'Protected industrial packaging and organized dispatch scheduling from our Ahmedabad unit to keep project supply chains steady.',
     icon: Truck,
-    featured: false,
+    featured: true,
   },
 ];
 
@@ -96,53 +96,47 @@ export default function WhyChooseUs() {
                   delay: prefersReducedMotion ? 0 : idx * 0.05,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className={`group p-7 sm:p-8 rounded-sm border transition-colors duration-300 flex flex-col justify-between ${
-                  isNavy
-                    ? 'bg-[#123D70] border-[#123D70] text-white'
-                    : 'bg-[#F5F6F8] border-[#DCE2EB] hover:border-[#123D70] text-[#172536]'
-                }`}
+                className={`group p-7 sm:p-8 rounded-2xl border transition-colors duration-300 flex flex-col justify-between shadow-sm hover:shadow-md ${isNavy
+                  ? 'bg-[#123D70] border-[#123D70] text-white'
+                  : 'bg-[#F5F6F8] border-[#DCE2EB] hover:border-[#123D70] text-[#172536]'
+                  }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-6">
                     <div
-                      className={`w-11 h-11 rounded-sm flex items-center justify-center border ${
-                        isNavy
-                          ? 'bg-[#0B284D] border-white/20 text-[#D51F2A]'
-                          : 'bg-white border-[#DCE2EB] text-[#D51F2A] group-hover:border-[#D51F2A] transition-colors'
-                      }`}
+                      className={`w-11 h-11 rounded-lg flex items-center justify-center border ${isNavy
+                        ? 'bg-[#0B284D] border-white/20 text-[#D51F2A]'
+                        : 'bg-white border-[#DCE2EB] text-[#D51F2A] group-hover:border-[#D51F2A] transition-colors'
+                        }`}
                     >
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <span
-                      className={`font-mono text-xs font-semibold tracking-widest ${
-                        isNavy ? 'text-[#D51F2A]' : 'text-[#123D70]'
-                      }`}
+                      className={`font-mono text-xs font-semibold tracking-widest ${isNavy ? 'text-[#D51F2A]' : 'text-[#123D70]'
+                        }`}
                     >
                       {item.code}
                     </span>
                   </div>
 
                   <h3
-                    className={`text-lg sm:text-xl font-bold tracking-tight ${
-                      isNavy ? 'text-white' : 'text-[#123D70]'
-                    }`}
+                    className={`text-lg sm:text-xl font-bold tracking-tight ${isNavy ? 'text-white' : 'text-[#123D70]'
+                      }`}
                   >
                     {item.title}
                   </h3>
 
                   <p
-                    className={`mt-3 text-sm sm:text-[15px] leading-relaxed ${
-                      isNavy ? 'text-[#DCE5F0]' : 'text-[#4A5B70]'
-                    }`}
+                    className={`mt-3 text-sm sm:text-[15px] leading-relaxed ${isNavy ? 'text-[#DCE5F0]' : 'text-[#4A5B70]'
+                      }`}
                   >
                     {item.description}
                   </p>
                 </div>
 
                 <div
-                  className={`mt-6 h-[2px] w-10 transition-all duration-300 group-hover:w-16 ${
-                    isNavy ? 'bg-[#D51F2A]' : 'bg-[#123D70] group-hover:bg-[#D51F2A]'
-                  }`}
+                  className={`mt-6 h-[2px] w-10 transition-all duration-300 group-hover:w-16 ${isNavy ? 'bg-[#D51F2A]' : 'bg-[#123D70] group-hover:bg-[#D51F2A]'
+                    }`}
                   aria-hidden="true"
                 />
               </motion.div>

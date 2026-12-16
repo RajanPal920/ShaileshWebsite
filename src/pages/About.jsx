@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useInView } from 'framer-motion';
 import {
     ArrowLeft,
     ArrowUpRight,
@@ -16,6 +17,77 @@ import {
 } from 'lucide-react';
 import { companyInfo } from '../data/company';
 
+/* ── Count-up hook ─────────────────────────────────────────── */
+function useCountUp(target, { duration = 1600, start = 0, decimals = 0 } = {}) {
+    const [value, setValue] = useState(start);
+    const ref = useRef(null);
+    const inView = useInView(ref, { once: true, amount: 0.4 });
+
+    useEffect(() => {
+        if (!inView) return;
+
+        let rafId;
+        let startTime;
+
+        const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+        const tick = (now) => {
+            if (!startTime) startTime = now;
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = easeOutCubic(progress);
+            const current = start + (target - start) * eased;
+            setValue(Number(current.toFixed(decimals)));
+            if (progress < 1) rafId = requestAnimationFrame(tick);
+        };
+
+        rafId = requestAnimationFrame(tick);
+        return () => cancelAnimationFrame(rafId);
+    }, [inView, target, duration, start, decimals]);
+
+    return { ref, value };
+}
+
+/* ── Single stat item ──────────────────────────────────────── */
+function StatItem({ stat }) {
+    const match = String(stat.value).match(/^(\d+(?:\.\d+)?)(.*)$/);
+    const isNumeric = Boolean(match);
+
+    if (!isNumeric) {
+        return (
+            <div className="text-center">
+                <div className="font-display text-3xl sm:text-4xl font-black text-[#123D70] tracking-tight">
+                    {stat.value}
+                </div>
+                <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#4A5B70]">
+                    {stat.label}
+                </div>
+            </div>
+        );
+    }
+
+    const targetNum = parseFloat(match[1]);
+    const suffix = match[2] || '';
+    const decimals = (match[1].split('.')[1] || '').length;
+
+    const { ref, value } = useCountUp(targetNum, {
+        duration: 1600,
+        decimals,
+    });
+
+    return (
+        <div ref={ref} className="text-center">
+            <div className="font-display text-3xl sm:text-4xl font-black text-[#123D70] tracking-tight tabular-nums">
+                {value.toFixed(decimals)}
+                {suffix}
+            </div>
+            <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#4A5B70]">
+                {stat.label}
+            </div>
+        </div>
+    );
+}
+
+/* ── Main component ────────────────────────────────────────── */
 export default function About() {
     const stats = [
         { value: '30+', label: 'Global Markets' },
@@ -76,9 +148,8 @@ export default function About() {
 
     return (
         <main className="bg-white">
-            {/* ── HERO / PAGE BANNER ─────────────────────────────────── */}
+            {/* ── HERO / PAGE BANNER (taller) ─────────────────────────── */}
             <section className="bg-[#123D70] text-white relative overflow-hidden">
-                {/* Subtle architectural grid */}
                 <div
                     className="absolute inset-0 pointer-events-none opacity-15"
                     aria-hidden="true"
@@ -115,8 +186,7 @@ export default function About() {
                     </svg>
                 </div>
 
-                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
-                    {/* Back to Home — separate block for proper spacing */}
+                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 sm:py-36 lg:py-44">
                     <div className="mb-8">
                         <Link
                             to="/"
@@ -127,7 +197,6 @@ export default function About() {
                         </Link>
                     </div>
 
-                    {/* Eyebrow */}
                     <div className="flex items-center gap-3 mb-4">
                         <span className="w-6 h-[2px] bg-[#D51F2A]" aria-hidden="true" />
                         <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#DCE5F0] font-semibold">
@@ -135,12 +204,11 @@ export default function About() {
                         </span>
                     </div>
 
-                    {/* Title */}
-                    <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-black uppercase tracking-[-0.025em] leading-[1.05] text-white max-w-4xl">
-                        Precision Copper Manufacturing Since Day One
+                    <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-black uppercase tracking-[-0.025em] leading-[1.05] max-w-4xl">
+                        <span className="text-[#]">Precision Copper</span>{' '}
+                        <span className="text-[#D51F2A]">Manufacturing Since Day One</span>
                     </h1>
 
-                    {/* Subtitle */}
                     <p className="mt-5 text-base sm:text-lg text-[#C7D4E5] max-w-2xl leading-relaxed">
                         Based in Rakhial, Ahmedabad — Gujarat, India, we manufacture and export
                         high-quality copper solutions to global markets.
@@ -148,19 +216,12 @@ export default function About() {
                 </div>
             </section>
 
-            {/* ── STATS STRIP ────────────────────────────────────────── */}
+            {/* ── STATS STRIP (COUNT-UP) ─────────────────────────────── */}
             <section className="bg-[#F5F6F8] border-b border-[#DCE2EB]">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
                         {stats.map((stat) => (
-                            <div key={stat.label} className="text-center">
-                                <div className="font-display text-3xl sm:text-4xl font-black text-[#123D70] tracking-tight">
-                                    {stat.value}
-                                </div>
-                                <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#4A5B70]">
-                                    {stat.label}
-                                </div>
-                            </div>
+                            <StatItem key={stat.label} stat={stat} />
                         ))}
                     </div>
                 </div>
@@ -193,14 +254,14 @@ export default function About() {
                         <div className="mt-8 flex flex-col sm:flex-row gap-3">
                             <Link
                                 to="/products"
-                                className="inline-flex items-center justify-center gap-2 bg-[#123D70] hover:bg-[#0B284D] text-white text-sm font-bold px-6 py-3.5 rounded-[4px] transition-colors"
+                                className="inline-flex items-center justify-center gap-2 bg-[#123D70] hover:bg-[#0B284D] text-white text-sm font-bold px-6 py-3.5 rounded-lg transition-colors"
                             >
                                 <span>Explore Products</span>
                                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                             </Link>
                             <Link
                                 to="/contact"
-                                className="inline-flex items-center justify-center gap-2 border border-[#123D70] text-[#123D70] hover:bg-[#123D70] hover:text-white text-sm font-bold px-6 py-3.5 rounded-[4px] transition-colors"
+                                className="inline-flex items-center justify-center gap-2 border border-[#123D70] text-[#123D70] hover:bg-[#123D70] hover:text-white text-sm font-bold px-6 py-3.5 rounded-lg transition-colors"
                             >
                                 <span>Contact Us</span>
                             </Link>
@@ -233,7 +294,7 @@ export default function About() {
                             ].map(({ icon: Icon, label, desc }) => (
                                 <li
                                     key={label}
-                                    className="flex items-start gap-4 p-4 border border-[#DCE2EB] rounded-sm bg-[#F5F6F8]"
+                                    className="flex items-start gap-4 p-4 border border-[#DCE2EB] rounded-xl bg-[#F5F6F8] shadow-sm"
                                 >
                                     <Icon
                                         className="w-5 h-5 text-[#D51F2A] shrink-0 mt-0.5"
@@ -269,9 +330,9 @@ export default function About() {
                         {values.map(({ icon: Icon, title, desc }) => (
                             <div
                                 key={title}
-                                className="bg-white border border-[#DCE2EB] rounded-sm p-7 hover:border-[#123D70] transition-colors"
+                                className="bg-white border border-[#DCE2EB] rounded-2xl p-7 hover:border-[#123D70] transition-colors shadow-sm hover:shadow-md"
                             >
-                                <div className="w-11 h-11 flex items-center justify-center bg-[#123D70] rounded-sm">
+                                <div className="w-11 h-11 flex items-center justify-center bg-[#123D70] rounded-lg">
                                     <Icon className="w-5 h-5 text-white" aria-hidden="true" />
                                 </div>
                                 <h3 className="mt-5 text-lg font-bold text-[#123D70]">{title}</h3>
@@ -303,7 +364,7 @@ export default function About() {
                             finished, export-ready products.
                         </p>
 
-                        <div className="mt-6 flex items-center gap-3 p-4 border border-[#DCE2EB] rounded-sm bg-[#F5F6F8]">
+                        <div className="mt-6 flex items-center gap-3 p-4 border border-[#DCE2EB] rounded-xl bg-[#F5F6F8] shadow-sm">
                             <Wrench className="w-5 h-5 text-[#D51F2A] shrink-0" aria-hidden="true" />
                             <div>
                                 <p className="text-sm font-bold text-[#123D70]">
@@ -321,7 +382,7 @@ export default function About() {
                             {capabilities.map((cap) => (
                                 <li
                                     key={cap}
-                                    className="flex items-start gap-3 p-4 border border-[#DCE2EB] rounded-sm bg-white"
+                                    className="flex items-start gap-3 p-4 border border-[#DCE2EB] rounded-xl bg-white shadow-sm"
                                 >
                                     <CheckCircle2
                                         className="w-4 h-4 text-[#D51F2A] shrink-0 mt-0.5"
@@ -356,7 +417,7 @@ export default function About() {
                         {whyChoose.map(({ icon: Icon, title, desc }) => (
                             <div
                                 key={title}
-                                className="bg-[#0B284D] border border-white/15 rounded-sm p-6"
+                                className="bg-[#0B284D] border border-white/15 rounded-2xl p-6 shadow-sm"
                             >
                                 <Icon className="w-6 h-6 text-[#D51F2A]" aria-hidden="true" />
                                 <h3 className="mt-4 text-base font-bold text-white">{title}</h3>
@@ -385,14 +446,14 @@ export default function About() {
                     <div className="flex flex-col sm:flex-row gap-3 shrink-0">
                         <Link
                             to="/contact"
-                            className="inline-flex items-center justify-center gap-2 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm font-bold px-6 py-3.5 rounded-[4px] transition-colors"
+                            className="inline-flex items-center justify-center gap-2 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm font-bold px-6 py-3.5 rounded-lg transition-colors"
                         >
                             <span>Request a Quote</span>
                             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                         </Link>
                         <a
                             href={companyInfo.contact.phoneHref}
-                            className="inline-flex items-center justify-center gap-2 border border-white/30 hover:border-white text-white text-sm font-bold px-6 py-3.5 rounded-[4px] transition-colors"
+                            className="inline-flex items-center justify-center gap-2 border border-white/30 hover:border-white text-white text-sm font-bold px-6 py-3.5 rounded-lg transition-colors"
                         >
                             <Phone className="w-4 h-4" aria-hidden="true" />
                             <span>{companyInfo.contact.phoneDisplay}</span>

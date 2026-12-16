@@ -35,7 +35,7 @@ export default function AboutSection({ onOpenQuote }) {
             transition={{ duration: prefersReducedMotion ? 0.1 : 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 relative"
           >
-            <div className="relative border border-[#DCE2EB] bg-[#0B284D] overflow-hidden rounded-sm">
+            <div className="relative border border-[#DCE2EB] bg-[#0B284D] overflow-hidden rounded-2xl shadow-sm">
               <div className="aspect-[4/3] overflow-hidden">
                 <motion.img
                   src={aboutFacilityImg}
@@ -107,7 +107,7 @@ export default function AboutSection({ onOpenQuote }) {
                       , our focus remains centered on reliable material standards, attentive specification support, and consistent dispatch readiness for industrial partners.
                     </p>
 
-                    <div className="bg-white border border-[#DCE2EB] p-4 rounded-sm grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="bg-white border border-[#DCE2EB] p-4 rounded-xl grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="flex items-start gap-2.5">
                         <MapPin
                           className="w-4 h-4 text-[#D51F2A] shrink-0 mt-1"
@@ -152,13 +152,12 @@ export default function AboutSection({ onOpenQuote }) {
                 type="button"
                 onClick={() => setExpanded((prev) => !prev)}
                 aria-expanded={expanded}
-                className="inline-flex items-center gap-2.5 bg-[#123D70] hover:bg-[#0B284D] text-white text-sm sm:text-[15px] font-semibold px-6 py-3.5 rounded-sm transition-colors"
+                className="inline-flex items-center gap-2.5 bg-[#123D70] hover:bg-[#0B284D] text-white text-sm sm:text-[15px] font-semibold px-6 py-3.5 rounded-lg transition-colors"
               >
                 <span>{expanded ? 'Show Less' : 'Read More'}</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#D51F2A] transition-transform duration-200 ${
-                    expanded ? 'rotate-180' : ''
-                  }`}
+                  className={`w-4 h-4 text-[#D51F2A] transition-transform duration-200 ${expanded ? 'rotate-180' : ''
+                    }`}
                   aria-hidden="true"
                 />
               </button>
@@ -166,7 +165,7 @@ export default function AboutSection({ onOpenQuote }) {
               <button
                 type="button"
                 onClick={() => onOpenQuote({ source: 'About Section' })}
-                className="inline-flex items-center gap-2 border border-[#123D70] text-[#123D70] hover:bg-[#123D70] hover:text-white text-sm sm:text-[15px] font-semibold px-6 py-3.5 rounded-sm transition-colors"
+                className="inline-flex items-center gap-2 border border-[#123D70] text-[#123D70] hover:bg-[#123D70] hover:text-white text-sm sm:text-[15px] font-semibold px-6 py-3.5 rounded-lg transition-colors"
               >
                 <span>Connect With Our Team</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

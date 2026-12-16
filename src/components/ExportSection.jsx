@@ -99,16 +99,16 @@ export default function ExportSection({ onOpenQuote }) {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setSelectedRegion(region)}
-                  className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-[4px] border transition-colors ${isSelected
-                      ? 'bg-[#D51F2A] border-[#D51F2A] text-white'
-                      : 'bg-[#0B284D] border-[#23548E] text-[#DCE5F0] hover:border-white hover:text-white'
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg border transition-colors ${isSelected
+                    ? 'bg-[#D51F2A] border-[#D51F2A] text-white'
+                    : 'bg-[#0B284D] border-[#23548E] text-[#DCE5F0] hover:border-white hover:text-white'
                     }`}
                 >
                   <span>{region}</span>
                   <span
-                    className={`font-mono text-[11px] px-1.5 py-0.5 rounded-[2px] ${isSelected
-                        ? 'bg-white/20 text-white'
-                        : 'bg-[#123D70] text-[#B6C7DC]'
+                    className={`font-mono text-[11px] px-1.5 py-0.5 rounded-md ${isSelected
+                      ? 'bg-white/20 text-white'
+                      : 'bg-[#123D70] text-[#B6C7DC]'
                       }`}
                   >
                     {count}
@@ -139,19 +139,17 @@ export default function ExportSection({ onOpenQuote }) {
                 ease: [0.22, 1, 0.36, 1],
               }}
               title={market.country}
-              className="group bg-[#0B284D] border border-[#23548E] hover:border-[#D51F2A] hover:bg-[#0E315E] px-4 py-4 rounded-[4px] transition-colors duration-200 flex items-center justify-between gap-3"
+              className="group bg-[#0B284D] border border-[#23548E] hover:border-[#D51F2A] hover:bg-[#0E315E] px-4 py-4 rounded-2xl transition-colors duration-200 flex items-center gap-4 shadow-sm hover:shadow-md"
             >
-              <div className="flex items-center gap-3.5 min-w-0">
+              {/* Bada Flag */}
+              <div className="shrink-0 scale-125 origin-left">
                 <CountryFlag code={market.code} country={market.country} />
-                <div className="min-w-0">
-                  <h3 className="text-sm sm:text-[15px] font-bold text-white truncate group-hover:text-[#FFD6D9] transition-colors">
-                    {market.country}
-                  </h3>
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#B6C7DC] truncate mt-0.5">
-                    {market.code} • {market.region}
-                  </p>
-                </div>
               </div>
+
+              {/* Sirf Country Name — Bold */}
+              <h3 className="text-base sm:text-lg font-bold text-white truncate group-hover:text-[#FFD6D9] transition-colors">
+                {market.country}
+              </h3>
             </motion.div>
           ))}
         </div>
@@ -174,7 +172,7 @@ export default function ExportSection({ onOpenQuote }) {
           <button
             type="button"
             onClick={() => onOpenQuote({ source: 'Global Export Inquiry' })}
-            className="inline-flex items-center gap-2 text-sm font-bold text-white bg-[#D51F2A] hover:bg-[#B51822] px-5 py-2.5 rounded-[4px] transition-colors self-start md:self-auto"
+            className="inline-flex items-center gap-2 text-sm font-bold text-white bg-[#D51F2A] hover:bg-[#B51822] px-5 py-2.5 rounded-lg transition-colors self-start md:self-auto"
           >
             <span>Request Export Quote</span>
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

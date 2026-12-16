@@ -15,7 +15,7 @@ export default function CTASection({ onOpenQuote }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: prefersReducedMotion ? 0.1 : 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="bg-[#0B284D] text-white grid grid-cols-1 lg:grid-cols-12 rounded-sm overflow-hidden border border-[#123D70]"
+          className="bg-[#0B284D] text-white grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden border border-[#123D70] shadow-sm"
         >
           {/* Left Conversion Copy & Actions */}
           <div className="lg:col-span-7 p-8 sm:p-12 lg:p-14 flex flex-col justify-center">
@@ -38,7 +38,7 @@ export default function CTASection({ onOpenQuote }) {
               <button
                 type="button"
                 onClick={() => onOpenQuote({ source: 'CTA Inquiry Banner' })}
-                className="inline-flex items-center gap-2.5 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm sm:text-[15px] font-semibold px-6 py-3.5 rounded-sm transition-colors"
+                className="inline-flex items-center gap-2.5 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm sm:text-[15px] font-semibold px-6 py-3.5 rounded-lg transition-colors"
               >
                 <span>Request a Quote</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -46,7 +46,7 @@ export default function CTASection({ onOpenQuote }) {
 
               <a
                 href={companyInfo.contact.phoneHref}
-                className="inline-flex items-center gap-2.5 bg-white hover:bg-[#F5F6F8] text-[#123D70] text-sm sm:text-[15px] font-semibold px-6 py-3.5 rounded-sm transition-colors"
+                className="inline-flex items-center gap-2.5 bg-white hover:bg-[#F5F6F8] text-[#123D70] text-sm sm:text-[15px] font-semibold px-6 py-3.5 rounded-lg transition-colors"
               >
                 <Phone className="w-4 h-4 text-[#D51F2A]" aria-hidden="true" />
                 <span>Call Us Now</span>

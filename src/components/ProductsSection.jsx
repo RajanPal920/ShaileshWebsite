@@ -1,8 +1,8 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Info } from 'lucide-react';
-import { products, productsCatalogMeta } from '../data/products';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { products } from '../data/products';
 
 const editorialSpans = [
   'lg:col-span-7',
@@ -65,13 +65,13 @@ export default function ProductsSection() {
                 }}
                 onClick={() => handleProductClick(product)}
                 className={`${spanClass} group flex ${isFullWidth ? 'flex-col lg:flex-row' : 'flex-col'
-                  } border border-[#DCE2EB] hover:border-[#123D70] bg-white transition-colors duration-300 rounded-sm overflow-hidden cursor-pointer`}
+                  } border border-[#DCE2EB] hover:border-[#123D70] bg-white transition-colors duration-300 rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md`}
               >
                 {/* Image */}
                 <div
                   className={`relative bg-[#0B284D] overflow-hidden ${isFullWidth
-                      ? 'h-64 sm:h-72 lg:h-auto lg:w-[46%] shrink-0'
-                      : 'h-64 sm:h-72 lg:h-[310px] w-full'
+                    ? 'h-64 sm:h-72 lg:h-auto lg:w-[46%] shrink-0'
+                    : 'h-64 sm:h-72 lg:h-[310px] w-full'
                     }`}
                 >
                   <img
@@ -81,10 +81,10 @@ export default function ProductsSection() {
                     className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <div className="absolute top-4 left-4 flex items-center gap-2">
-                    <span className="font-extrabold text-xs px-2.5 py-1 bg-[#123D70] text-white tracking-wider">
+                    <span className="font-extrabold text-xs px-2.5 py-1 bg-[#123D70] text-white tracking-wider rounded-md">
                       {product.code}
                     </span>
-                    <span className="font-extrabold text-[11px] px-2.5 py-1 bg-white text-[#172536] border border-[#DCE2EB]">
+                    <span className="font-extrabold text-[11px] px-2.5 py-1 bg-white text-[#172536] border border-[#DCE2EB] rounded-md">
                       {product.status}
                     </span>
                   </div>
@@ -110,8 +110,8 @@ export default function ProductsSection() {
 
                     <h3
                       className={`font-bold tracking-tight ${isFullWidth
-                          ? 'text-2xl sm:text-3xl'
-                          : 'text-xl sm:text-2xl'
+                        ? 'text-2xl sm:text-3xl'
+                        : 'text-xl sm:text-2xl'
                         } ${isNavyAccent ? 'text-white' : 'text-[#123D70]'}`}
                     >
                       {product.name}
@@ -119,8 +119,8 @@ export default function ProductsSection() {
 
                     <p
                       className={`mt-2.5 leading-relaxed ${isFullWidth
-                          ? 'text-base sm:text-[17px] max-w-2xl'
-                          : 'text-sm sm:text-[15px]'
+                        ? 'text-base sm:text-[17px] max-w-2xl'
+                        : 'text-sm sm:text-[15px]'
                         } ${isNavyAccent ? 'text-[#DCE5F0]' : 'text-[#4A5B70]'
                         }`}
                     >
@@ -135,9 +135,9 @@ export default function ProductsSection() {
                       {product.applications.slice(0, 3).map((app) => (
                         <span
                           key={app}
-                          className={`text-[11px] font-medium px-2.5 py-1 rounded-sm border ${isNavyAccent
-                              ? 'border-white/25 text-white/90 bg-[#0B284D]/50'
-                              : 'border-[#DCE2EB] text-[#172536] bg-white'
+                          className={`text-[11px] font-medium px-2.5 py-1 rounded-md border ${isNavyAccent
+                            ? 'border-white/25 text-white/90 bg-[#0B284D]/50'
+                            : 'border-[#DCE2EB] text-[#172536] bg-white'
                             }`}
                         >
                           {app}
@@ -158,8 +158,8 @@ export default function ProductsSection() {
                         handleProductClick(product);
                       }}
                       className={`inline-flex items-center gap-2 text-sm font-extrabold transition-colors ${isNavyAccent
-                          ? 'text-white hover:text-[#FFD6D9]'
-                          : 'text-[#123D70] hover:text-[#D51F2A]'
+                        ? 'text-white hover:text-[#FFD6D9]'
+                        : 'text-[#123D70] hover:text-[#D51F2A]'
                         }`}
                     >
                       <span>Explore Product</span>
@@ -180,7 +180,7 @@ export default function ProductsSection() {
           <button
             type="button"
             onClick={() => navigate('/products')}
-            className="group inline-flex items-center gap-2.5 bg-[#123D70] hover:bg-[#D51F2A] text-white text-sm sm:text-base font-extrabold px-7 py-3.5 rounded-sm transition-colors duration-300 shadow-sm"
+            className="group inline-flex items-center gap-2.5 bg-[#123D70] hover:bg-[#D51F2A] text-white text-sm sm:text-base font-extrabold px-7 py-3.5 rounded-lg transition-colors duration-300 shadow-sm"
           >
             <span>Explore All Products</span>
             <ArrowUpRight
@@ -188,9 +188,6 @@ export default function ProductsSection() {
               aria-hidden="true"
             />
           </button>
-          <p className="mt-3 font-extrabold text-[11px] uppercase tracking-[0.16em] text-[#7A8BA0]">
-            {products.length} Product Categories • Full Catalogue
-          </p>
         </div>
       </div>
     </section>
