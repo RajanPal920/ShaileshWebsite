@@ -190,7 +190,7 @@ export default function HeroSlider() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: prefersReducedMotion ? 0.1 : 0.25 }}
-            className="flex flex-col items-center"
+            className="flex flex-col items-center bg-white/25 backdrop-blur-md border border-white/80 rounded-2xl px-6 py-8 sm:px-10 sm:py-10 shadow-xl"
             style={{
               textShadow: '0 1px 6px rgba(0,0,0,0.32)',
             }}
@@ -232,7 +232,7 @@ export default function HeroSlider() {
                     <span
                       key={`${word}-${i}`}
                       className={
-                        isFirst ? 'text-white' : 'text-[#0B2E59]'
+                        isFirst ? 'text-white' : 'text-yellow-400'
                       }
                       style={{
                         textShadow: '0 1px 4px rgba(0,0,0,0.26)',
