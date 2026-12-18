@@ -206,7 +206,7 @@ export default function About() {
 
                     <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-black uppercase tracking-[-0.025em] leading-[1.05] max-w-4xl">
                         <span className="text-white">Precision Copper</span>{' '}
-                        <span className="text-[#D51F2A]">Manufacturing Since Day One</span>
+                        <span className="text-yellow-400">Manufacturing Since Day One</span>
                     </h1>
 
                     <p className="mt-5 text-lg sm:text-xl md:text-2xl font-bold text-white max-w-3xl leading-[1.45]">

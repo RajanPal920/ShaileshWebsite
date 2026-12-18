@@ -86,15 +86,15 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full bg-white border-b transition-colors duration-200 ${isScrolled ? 'border-[#C7D2E2]' : 'border-[#DCE2EB]'
+        className={`sticky top-0 z-40 w-full bg-white border-b-[3px] border-[#D51F2A] transition-shadow duration-200 ${isScrolled ? 'shadow-sm' : ''
           }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-[72px] sm:h-[84px] lg:h-[108px] gap-3 lg:gap-6">
+          <div className="flex items-center justify-between h-[76px] sm:h-[88px] lg:h-[120px] gap-3 lg:gap-6">
             {/* Logo — smaller on mobile, full size on desktop */}
             <Link
               to="/"
-              className="flex items-center shrink min-w-0 py-1 focus-visible:outline-2 focus-visible:outline-[#D51F2A]"
+              className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-[#D51F2A]"
               aria-label="Shailesh Copper Industries Home"
             >
               <img
@@ -102,7 +102,7 @@ export default function Navbar() {
                 alt={companyInfo.logo.alt}
                 width={companyInfo.logo.width}
                 height={companyInfo.logo.height}
-                className="w-[165px] sm:w-[210px] lg:w-[265px] xl:w-[295px] h-auto object-contain select-none"
+                className="w-[165px] sm:w-[210px] lg:w-[265px] xl:w-[330px] h-auto object-contain select-none"
                 decoding="async"
               />
             </Link>
@@ -110,7 +110,7 @@ export default function Navbar() {
             {/* Desktop Navigation */}
             <nav
               aria-label="Primary navigation"
-              className="hidden lg:flex items-center gap-7 xl:gap-9"
+              className="hidden lg:flex items-center gap-2 xl:gap-3"
             >
               {NAV_ITEMS.map((item) => {
                 const isActive = isRouteActive(item.route);
@@ -127,26 +127,18 @@ export default function Navbar() {
                     <Link
                       to={item.route}
                       onClick={() => setOpenDropdown(null)}
-                      className={`relative py-2.5 text-[16px] xl:text-[17px] font-bold tracking-wide transition-colors duration-200 whitespace-nowrap inline-flex items-center gap-1 ${isActive
-                          ? 'text-[#123D70]'
-                          : 'text-[#123D70]/90 hover:text-[#D51F2A]'
+                      className={`relative px-3.5 py-2 rounded-xl font-display text-lg xl:text-xl font-black uppercase tracking-wide transition-colors duration-200 whitespace-nowrap inline-flex items-center gap-1 ${isActive
+                        ? 'text-[#123D70] hover:bg-[#D51F2A] hover:text-white'
+                        : 'text-[#123D70]/90 hover:bg-[#D51F2A] hover:text-white'
                         }`}
                     >
                       <span>{item.label}</span>
                       {hasChildren && (
                         <ChevronDown
-                          className={`w-4 h-4 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180 text-[#D51F2A]' : ''
+                          className={`w-4 h-4 ml-0.5 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''
                             }`}
+                          strokeWidth={2.5}
                           aria-hidden="true"
-                        />
-                      )}
-                      {isActive && (
-                        <motion.span
-                          layoutId={
-                            prefersReducedMotion ? undefined : 'nav-underline'
-                          }
-                          transition={{ duration: 0.22, ease: 'easeOut' }}
-                          className="absolute left-0 right-0 bottom-0 h-[3px] bg-[#D51F2A]"
                         />
                       )}
                     </Link>
@@ -160,12 +152,11 @@ export default function Navbar() {
                               to={sub.route}
                               onClick={() => setOpenDropdown(null)}
                               className={`flex items-center justify-between px-4 py-2.5 text-sm font-bold transition-colors ${subIdx === 0
-                                  ? 'text-[#D51F2A] bg-[#F5F6F8]/70 border-b border-[#DCE2EB] mb-1'
-                                  : 'text-[#123D70] hover:bg-[#F5F6F8] hover:text-[#D51F2A]'
+                                ? 'text-[#D51F2A] bg-[#F5F6F8]/70 border-b border-[#DCE2EB] mb-1'
+                                : 'text-[#123D70] hover:bg-[#F5F6F8] hover:text-[#D51F2A]'
                                 }`}
                             >
                               <span>{sub.label}</span>
-                              <ArrowUpRight className="w-3.5 h-3.5 opacity-60 shrink-0" />
                             </Link>
                           ))}
                         </div>
@@ -181,13 +172,9 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={handleQuoteClick}
-                className="group hidden lg:inline-flex items-center gap-2.5 bg-[#D51F2A] hover:bg-[#123D70] text-white text-[15px] xl:text-[16px] font-bold tracking-wide px-5 sm:px-6 xl:px-7 py-3 xl:py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-[1px] whitespace-nowrap shadow-sm"
+                className="hidden lg:inline-flex items-center justify-center bg-[#D51F2A] hover:bg-[#123D70] text-white font-display text-lg xl:text-xl font-black uppercase tracking-wide px-5 sm:px-6 xl:px-7 py-2.5 xl:py-3 rounded-xl transition-all duration-200 hover:-translate-y-[1px] whitespace-nowrap shadow-sm"
               >
                 <span>Get a Quote</span>
-                <ArrowUpRight
-                  className="w-[18px] h-[18px] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
               </button>
 
               {/* Mobile Menu Button — visible below lg */}
@@ -269,8 +256,8 @@ export default function Navbar() {
                               to={item.route}
                               onClick={() => setMobileOpen(false)}
                               className={`flex-1 flex items-center gap-3.5 text-lg font-bold transition-colors ${isActive
-                                  ? 'text-[#D51F2A]'
-                                  : 'text-[#123D70] hover:text-[#D51F2A]'
+                                ? 'text-[#D51F2A]'
+                                : 'text-[#123D70] hover:text-[#D51F2A]'
                                 }`}
                             >
                               <span className="font-mono text-xs text-[#D51F2A]">
@@ -279,7 +266,7 @@ export default function Navbar() {
                               <span>{item.label}</span>
                             </Link>
 
-                            {hasChildren ? (
+                            {hasChildren && (
                               <button
                                 type="button"
                                 onClick={() =>
@@ -295,16 +282,6 @@ export default function Navbar() {
                                   aria-hidden="true"
                                 />
                               </button>
-                            ) : (
-                              <Link
-                                to={item.route}
-                                onClick={() => setMobileOpen(false)}
-                                className="p-2 text-[#123D70]"
-                                aria-hidden="true"
-                                tabIndex={-1}
-                              >
-                                <ArrowUpRight className="w-5 h-5 opacity-75" />
-                              </Link>
                             )}
                           </div>
 
@@ -334,10 +311,9 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={handleQuoteClick}
-                  className="flex items-center justify-center gap-2.5 w-full py-3.5 bg-[#D51F2A] hover:bg-[#B51822] text-white text-base font-bold rounded-xl transition-colors"
+                  className="flex items-center justify-center w-full py-3.5 bg-[#D51F2A] hover:bg-[#B51822] text-white font-display text-lg font-black uppercase tracking-wide rounded-xl transition-colors"
                 >
                   <span>Get a Quote</span>
-                  <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
                 </button>
               </div>
             </motion.aside>

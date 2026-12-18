@@ -16,6 +16,7 @@
 
   body {
     font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    font-weight: 500;
     color: #172536;
     background-color: #ffffff;
     overflow-x: hidden;
