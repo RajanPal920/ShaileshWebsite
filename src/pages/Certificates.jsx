@@ -79,10 +79,13 @@ export default function Certificates() {
                     </div>
 
                     <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-black uppercase tracking-[-0.025em] leading-[1.05] text-white max-w-4xl">
-                        {certificatesMeta.title}
+                        {certificatesMeta.title.split(' ').slice(0, -1).join(' ')}{' '}
+                        <span className="text-[#D51F2A]">
+                            {certificatesMeta.title.split(' ').slice(-1)[0]}
+                        </span>
                     </h1>
 
-                    <p className="mt-5 text-base sm:text-lg text-[#C7D4E5] max-w-2xl leading-relaxed">
+                    <p className="mt-5 text-lg sm:text-xl md:text-2xl font-bold text-white max-w-3xl leading-[1.45]">
                         {certificatesMeta.subtitle}
                     </p>
                 </div>

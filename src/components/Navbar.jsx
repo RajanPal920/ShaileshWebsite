@@ -1,20 +1,44 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { companyInfo } from '../data/company';
+import { products } from '../data/products';
+import { certificates } from '../data/certificates';
 
 const NAV_ITEMS = [
   { label: 'Home', route: '/' },
   { label: 'About', route: '/about' },
-  { label: 'Product', route: '/products' },
-  { label: 'Certificate', route: '/certificates' },
+  {
+    label: 'Product',
+    route: '/products',
+    children: [
+      { label: 'All Copper Products', route: '/products' },
+      ...products.map((p) => ({
+        label: p.name,
+        route: `/products/${p.slug}`,
+      })),
+    ],
+  },
+  {
+    label: 'Certificate',
+    route: '/certificates',
+    children: [
+      { label: 'All Certifications', route: '/certificates' },
+      ...certificates.map((c) => ({
+        label: c.title,
+        route: '/certificates',
+      })),
+    ],
+  },
   { label: 'Contact', route: '/contact' },
 ];
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const [mobileExpanded, setMobileExpanded] = useState(null);
   const prefersReducedMotion = useReducedMotion();
   const location = useLocation();
   const navigate = useNavigate();
@@ -90,26 +114,64 @@ export default function Navbar() {
             >
               {NAV_ITEMS.map((item) => {
                 const isActive = isRouteActive(item.route);
+                const hasChildren = Boolean(item.children?.length);
+                const isDropdownOpen = openDropdown === item.route;
+
                 return (
-                  <Link
+                  <div
                     key={item.route}
-                    to={item.route}
-                    className={`relative py-2.5 text-[16px] xl:text-[17px] font-bold tracking-wide transition-colors duration-200 whitespace-nowrap ${isActive
-                        ? 'text-[#123D70]'
-                        : 'text-[#123D70]/90 hover:text-[#D51F2A]'
-                      }`}
+                    className="relative"
+                    onMouseEnter={() => hasChildren && setOpenDropdown(item.route)}
+                    onMouseLeave={() => hasChildren && setOpenDropdown(null)}
                   >
-                    {item.label}
-                    {isActive && (
-                      <motion.span
-                        layoutId={
-                          prefersReducedMotion ? undefined : 'nav-underline'
-                        }
-                        transition={{ duration: 0.22, ease: 'easeOut' }}
-                        className="absolute left-0 right-0 bottom-0 h-[3px] bg-[#D51F2A]"
-                      />
+                    <Link
+                      to={item.route}
+                      onClick={() => setOpenDropdown(null)}
+                      className={`relative py-2.5 text-[16px] xl:text-[17px] font-bold tracking-wide transition-colors duration-200 whitespace-nowrap inline-flex items-center gap-1 ${isActive
+                          ? 'text-[#123D70]'
+                          : 'text-[#123D70]/90 hover:text-[#D51F2A]'
+                        }`}
+                    >
+                      <span>{item.label}</span>
+                      {hasChildren && (
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180 text-[#D51F2A]' : ''
+                            }`}
+                          aria-hidden="true"
+                        />
+                      )}
+                      {isActive && (
+                        <motion.span
+                          layoutId={
+                            prefersReducedMotion ? undefined : 'nav-underline'
+                          }
+                          transition={{ duration: 0.22, ease: 'easeOut' }}
+                          className="absolute left-0 right-0 bottom-0 h-[3px] bg-[#D51F2A]"
+                        />
+                      )}
+                    </Link>
+
+                    {hasChildren && isDropdownOpen && (
+                      <div className="absolute left-0 top-full pt-2 w-72 z-50">
+                        <div className="rounded-2xl border border-[#DCE2EB] border-t-2 border-t-[#D51F2A] bg-white shadow-xl overflow-hidden py-2">
+                          {item.children.map((sub, subIdx) => (
+                            <Link
+                              key={`${sub.route}-${subIdx}`}
+                              to={sub.route}
+                              onClick={() => setOpenDropdown(null)}
+                              className={`flex items-center justify-between px-4 py-2.5 text-sm font-bold transition-colors ${subIdx === 0
+                                  ? 'text-[#D51F2A] bg-[#F5F6F8]/70 border-b border-[#DCE2EB] mb-1'
+                                  : 'text-[#123D70] hover:bg-[#F5F6F8] hover:text-[#D51F2A]'
+                                }`}
+                            >
+                              <span>{sub.label}</span>
+                              <ArrowUpRight className="w-3.5 h-3.5 opacity-60 shrink-0" />
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
                     )}
-                  </Link>
+                  </div>
                 );
               })}
             </nav>
@@ -132,7 +194,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
-                className="lg:hidden inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 border border-[#DCE2EB] text-[#123D70] hover:border-[#123D70] rounded-[4px] transition-colors shrink-0"
+                className="lg:hidden inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 bg-[#D51F2A] hover:bg-[#B51822] border border-[#D51F2A] text-white rounded-[4px] transition-colors shrink-0 shadow-sm"
                 aria-label="Open navigation menu"
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-navigation-drawer"
@@ -193,31 +255,74 @@ export default function Navbar() {
                   </button>
                 </div>
 
-                <nav aria-label="Mobile links" className="px-5 py-6">
+                <nav aria-label="Mobile links" className="px-5 py-6 overflow-y-auto max-h-[calc(100vh-170px)]">
                   <ul className="divide-y divide-[#DCE2EB]">
                     {NAV_ITEMS.map((item, idx) => {
                       const isActive = isRouteActive(item.route);
+                      const hasChildren = Boolean(item.children?.length);
+                      const isExpanded = mobileExpanded === item.route;
+
                       return (
                         <li key={item.route}>
-                          <Link
-                            to={item.route}
-                            onClick={() => setMobileOpen(false)}
-                            className={`flex items-center justify-between py-4 text-lg font-bold transition-colors ${isActive
-                                ? 'text-[#D51F2A]'
-                                : 'text-[#123D70] hover:text-[#D51F2A]'
-                              }`}
-                          >
-                            <span className="flex items-center gap-3.5">
+                          <div className="flex items-center justify-between py-4">
+                            <Link
+                              to={item.route}
+                              onClick={() => setMobileOpen(false)}
+                              className={`flex-1 flex items-center gap-3.5 text-lg font-bold transition-colors ${isActive
+                                  ? 'text-[#D51F2A]'
+                                  : 'text-[#123D70] hover:text-[#D51F2A]'
+                                }`}
+                            >
                               <span className="font-mono text-xs text-[#D51F2A]">
                                 0{idx + 1}
                               </span>
                               <span>{item.label}</span>
-                            </span>
-                            <ArrowUpRight
-                              className="w-5 h-5 opacity-75"
-                              aria-hidden="true"
-                            />
-                          </Link>
+                            </Link>
+
+                            {hasChildren ? (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setMobileExpanded(isExpanded ? null : item.route)
+                                }
+                                aria-label={`Toggle ${item.label} submenu`}
+                                aria-expanded={isExpanded}
+                                className="p-2 text-[#123D70] hover:text-[#D51F2A] transition-colors"
+                              >
+                                <ChevronDown
+                                  className={`w-5 h-5 transition-transform duration-200 ${isExpanded ? 'rotate-180 text-[#D51F2A]' : ''
+                                    }`}
+                                  aria-hidden="true"
+                                />
+                              </button>
+                            ) : (
+                              <Link
+                                to={item.route}
+                                onClick={() => setMobileOpen(false)}
+                                className="p-2 text-[#123D70]"
+                                aria-hidden="true"
+                                tabIndex={-1}
+                              >
+                                <ArrowUpRight className="w-5 h-5 opacity-75" />
+                              </Link>
+                            )}
+                          </div>
+
+                          {hasChildren && isExpanded && (
+                            <ul className="pb-4 pl-7 space-y-2">
+                              {item.children.map((sub, subIdx) => (
+                                <li key={`${sub.route}-${subIdx}`}>
+                                  <Link
+                                    to={sub.route}
+                                    onClick={() => setMobileOpen(false)}
+                                    className="block py-1.5 text-sm font-bold text-[#4A5B70] hover:text-[#D51F2A] transition-colors"
+                                  >
+                                    {sub.label}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
                         </li>
                       );
                     })}

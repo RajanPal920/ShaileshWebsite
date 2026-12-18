@@ -72,7 +72,7 @@ export default function ProductDetail({ onOpenQuote }) {
             {/* ── BREADCRUMB BANNER ─────────────────────────────────── */}
             <section className="bg-[#123D70] text-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-                    <nav className="flex items-center gap-2 text-sm text-[#C7D4E5] mb-6 flex-wrap">
+                    <nav className="flex items-center gap-2 text-sm text-white/90 mb-6 flex-wrap font-medium">
                         <Link to="/" className="hover:text-white transition-colors">
                             Home
                         </Link>
@@ -86,7 +86,7 @@ export default function ProductDetail({ onOpenQuote }) {
 
                     <div className="flex items-center gap-3 mb-3">
                         <span className="w-6 h-[2px] bg-[#D51F2A]" aria-hidden="true" />
-                        <span className="font-extrabold text-xs uppercase tracking-[0.18em] text-[#DCE5F0]">
+                        <span className="font-extrabold text-xs uppercase tracking-[0.18em] text-white">
                             Product {product.code} • {getCategory()}
                         </span>
                     </div>
@@ -96,7 +96,7 @@ export default function ProductDetail({ onOpenQuote }) {
                     </h1>
 
                     {product.shortDescription && (
-                        <p className="mt-4 text-base sm:text-lg text-[#C7D4E5] max-w-2xl leading-relaxed">
+                        <p className="mt-4 text-lg sm:text-xl md:text-2xl font-bold text-white max-w-3xl leading-[1.45]">
                             {product.shortDescription}
                         </p>
                     )}
@@ -108,17 +108,17 @@ export default function ProductDetail({ onOpenQuote }) {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
                     {/* Left: Image */}
                     <div className="lg:col-span-7">
-                        <div className="relative bg-[#0B284D] rounded-sm overflow-hidden border border-[#DCE2EB]">
+                        <div className="relative bg-[#0B284D] rounded-2xl overflow-hidden border border-[#DCE2EB] shadow-sm">
                             <img
                                 src={product.image}
                                 alt={product.imageAlt}
                                 className="w-full h-[320px] sm:h-[420px] lg:h-[500px] object-cover"
                             />
                             <div className="absolute top-4 left-4 flex items-center gap-2">
-                                <span className="font-extrabold text-xs px-2.5 py-1 bg-[#123D70] text-white tracking-wider">
+                                <span className="font-extrabold text-xs px-2.5 py-1 bg-[#123D70] text-white tracking-wider rounded-md">
                                     {product.code}
                                 </span>
-                                <span className="font-extrabold text-[11px] px-2.5 py-1 bg-white text-[#123D70] border border-[#DCE2EB]">
+                                <span className="font-extrabold text-[11px] px-2.5 py-1 bg-white text-[#123D70] border border-[#DCE2EB] rounded-md">
                                     {getCategory()}
                                 </span>
                             </div>
@@ -184,16 +184,16 @@ export default function ProductDetail({ onOpenQuote }) {
                                 <h3 className="font-extrabold text-xs uppercase tracking-wider text-[#123D70] mb-3">
                                     Technical Specifications
                                 </h3>
-                                <dl className="border border-[#DCE2EB] rounded-sm overflow-hidden divide-y divide-[#DCE2EB]">
+                                <dl className="border border-[#DCE2EB] rounded-2xl overflow-hidden divide-y divide-[#DCE2EB] shadow-sm bg-white">
                                     {product.specifications.map((spec) => (
                                         <div
                                             key={spec.label}
-                                            className="flex items-center justify-between gap-4 px-4 py-2.5 text-sm even:bg-[#F5F6F8]"
+                                            className="flex items-center justify-between gap-4 px-5 py-3 text-sm even:bg-[#F5F6F8]"
                                         >
                                             <dt className="font-extrabold text-[#123D70] shrink-0">
                                                 {spec.label}
                                             </dt>
-                                            <dd className="text-[#4A5B70] text-right">{spec.value}</dd>
+                                            <dd className="text-[#4A5B70] text-right font-medium">{spec.value}</dd>
                                         </div>
                                     ))}
                                 </dl>
@@ -274,37 +274,79 @@ export default function ProductDetail({ onOpenQuote }) {
                         </button>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {relatedProducts.map((rel) => (
-                            <article
-                                key={rel.slug}
-                                className="group border border-[#DCE2EB] hover:border-[#123D70] bg-white rounded-sm overflow-hidden transition-colors"
-                            >
-                                <div className="relative h-48 bg-[#0B284D] overflow-hidden">
-                                    <img
-                                        src={rel.image}
-                                        alt={rel.imageAlt}
-                                        loading="lazy"
-                                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                                    />
-                                </div>
-                                <div className="p-5">
-                                    <span className="font-extrabold text-[10px] uppercase tracking-wider text-[#D51F2A]">
-                                        {rel.shortTag}
-                                    </span>
-                                    <h3 className="mt-1 text-base font-bold text-[#123D70]">
-                                        {rel.name}
-                                    </h3>
-                                    <Link
-                                        to={`/products/${rel.slug}`}
-                                        className="mt-3 inline-flex items-center gap-1.5 text-sm font-extrabold text-[#123D70] hover:text-[#D51F2A] transition-colors"
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+                        {relatedProducts.map((rel, idx) => {
+                            const isNavyAccent = idx === 0;
+                            return (
+                                <article
+                                    key={rel.slug}
+                                    onClick={() => navigate(`/products/${rel.slug}`)}
+                                    className="group flex flex-col border border-[#DCE2EB] hover:border-[#123D70] bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer"
+                                >
+                                    <div className="relative h-56 bg-[#0B284D] overflow-hidden">
+                                        <img
+                                            src={rel.image}
+                                            alt={rel.imageAlt}
+                                            loading="lazy"
+                                            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                                        />
+                                        <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
+                                            <span className="font-extrabold text-xs px-2.5 py-1 bg-[#123D70] text-white tracking-wider rounded-md">
+                                                {rel.code}
+                                            </span>
+                                            {rel.status && (
+                                                <span className="font-extrabold text-[11px] px-2.5 py-1 bg-white text-[#172536] border border-[#DCE2EB] rounded-md">
+                                                    {rel.status}
+                                                </span>
+                                            )}
+                                        </div>
+                                    </div>
+                                    <div
+                                        className={`flex-1 flex flex-col justify-between p-6 transition-colors ${isNavyAccent
+                                            ? 'bg-[#123D70] text-white'
+                                            : 'bg-[#F5F6F8] text-[#172536]'
+                                            }`}
                                     >
-                                        View Details
-                                        <ArrowRight className="w-3.5 h-3.5 text-[#D51F2A]" />
-                                    </Link>
-                                </div>
-                            </article>
-                        ))}
+                                        <div>
+                                            <span
+                                                className={`font-extrabold text-[11px] uppercase tracking-[0.14em] ${isNavyAccent ? 'text-[#E2E8F0]' : 'text-[#D51F2A]'
+                                                    }`}
+                                            >
+                                                {rel.shortTag}
+                                            </span>
+                                            <h3
+                                                className={`mt-1.5 text-lg font-bold tracking-tight ${isNavyAccent ? 'text-white' : 'text-[#123D70]'
+                                                    }`}
+                                            >
+                                                {rel.name}
+                                            </h3>
+                                            {rel.shortDescription && (
+                                                <p
+                                                    className={`mt-2 text-sm leading-relaxed line-clamp-2 ${isNavyAccent ? 'text-[#C7D4E5]' : 'text-[#4A5B70]'
+                                                        }`}
+                                                >
+                                                    {rel.shortDescription}
+                                                </p>
+                                            )}
+                                        </div>
+                                        <Link
+                                            to={`/products/${rel.slug}`}
+                                            onClick={(e) => e.stopPropagation()}
+                                            className={`mt-5 inline-flex items-center gap-1.5 text-sm font-extrabold transition-colors ${isNavyAccent
+                                                ? 'text-white hover:text-[#FFD6D9]'
+                                                : 'text-[#123D70] hover:text-[#D51F2A]'
+                                                }`}
+                                        >
+                                            <span>View Details</span>
+                                            <ArrowRight
+                                                className={`w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 ${isNavyAccent ? 'text-[#D51F2A]' : 'text-[#D51F2A]'
+                                                    }`}
+                                            />
+                                        </Link>
+                                    </div>
+                                </article>
+                            );
+                        })}
                     </div>
                 </div>
             </section>

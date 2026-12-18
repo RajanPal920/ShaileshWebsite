@@ -159,7 +159,7 @@ export default function Contact() {
                         <span className="text-[#D51F2A]">Touch</span>
                     </h1>
 
-                    <p className="mt-5 text-base sm:text-lg text-[#C7D4E5] max-w-2xl leading-relaxed">
+                    <p className="mt-5 text-lg sm:text-xl md:text-2xl font-bold text-white max-w-3xl leading-[1.45]">
                         Reach our team for export quotations, technical specifications, custom
                         dimensions, or partnership inquiries.
                     </p>
@@ -246,11 +246,7 @@ export default function Contact() {
                         <h2 className="font-display text-3xl sm:text-4xl font-black uppercase tracking-[-0.02em] text-[#123D70] leading-[1.1]">
                             Request a Quotation
                         </h2>
-                        <p className="mt-3 text-base text-[#4A5B70] leading-relaxed max-w-xl">
-                            Fill in the details below — clicking "Send Enquiry" will open your
-                            email client (Gmail) pre-filled with your message to{' '}
-                            <strong className="text-[#123D70]">{TARGET_EMAIL}</strong>.
-                        </p>
+
 
                         {submitted ? (
                             <div className="mt-8 p-6 border border-[#25D366] bg-[#F0FDF4] rounded-2xl flex items-start gap-3 shadow-sm">
@@ -484,7 +480,7 @@ export default function Contact() {
                                         className="w-5 h-5 text-[#D51F2A] shrink-0 mt-0.5"
                                         aria-hidden="true"
                                     />
-                                    <address className="not-italic text-sm text-[#4A5B70] leading-relaxed">
+                                    <address className="not-italic text-sm font-medium text-[#4A5B70] leading-relaxed">
                                         {ADDRESS_LINES.map((line) => (
                                             <span key={line} className="block">
                                                 {line}

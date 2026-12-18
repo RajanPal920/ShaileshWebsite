@@ -154,7 +154,7 @@ export default function HeroSlider() {
             src={activeSlide.image}
             alt={activeSlide.imageAlt}
             loading={currentIndex === 0 ? 'eager' : 'lazy'}
-            fetchPriority={currentIndex === 0 ? 'high' : 'auto'}
+            fetchpriority={currentIndex === 0 ? 'high' : 'auto'}
             decoding="async"
             initial={
               prefersReducedMotion
@@ -181,16 +181,6 @@ export default function HeroSlider() {
         </motion.div>
       </AnimatePresence>
 
-      {/* Light Scrim Overlay — image clearly visible */}
-      <div
-        className="absolute inset-0 z-[1] pointer-events-none"
-        aria-hidden="true"
-        style={{
-          background:
-            'linear-gradient(to bottom, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.10) 35%, rgba(0,0,0,0.28) 70%, rgba(0,0,0,0.55) 100%)',
-        }}
-      />
-
       {/* Centered Hero Content */}
       <div className="relative z-10 max-w-6xl w-full h-full mx-auto px-5 sm:px-8 flex flex-col items-center justify-center text-center pb-8">
         <AnimatePresence mode="wait">
@@ -202,8 +192,7 @@ export default function HeroSlider() {
             transition={{ duration: prefersReducedMotion ? 0.1 : 0.25 }}
             className="flex flex-col items-center"
             style={{
-              textShadow:
-                '0 2px 12px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.8)',
+              textShadow: '0 1px 6px rgba(0,0,0,0.32)',
             }}
           >
             {/* Eyebrow */}
@@ -233,7 +222,7 @@ export default function HeroSlider() {
                 delay: 0.12,
                 ease: EASE_CINEMATIC,
               }}
-              className="font-display text-4xl sm:text-6xl lg:text-[4.5rem] xl:text-[5rem] font-extrabold uppercase tracking-tight leading-[1.05] max-w-5xl"
+              className="font-display text-[2.5rem] sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[5.75rem] font-black uppercase tracking-tight leading-[1.03] max-w-6xl"
             >
               {String(activeSlide.headline)
                 .split(' ')
@@ -246,8 +235,7 @@ export default function HeroSlider() {
                         isFirst ? 'text-[#123D70]' : 'text-[#D51F2A]'
                       }
                       style={{
-                        textShadow:
-                          '0 2px 12px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.8)',
+                        textShadow: '0 1px 4px rgba(0,0,0,0.26)',
                       }}
                     >
                       {word}
@@ -271,7 +259,7 @@ export default function HeroSlider() {
                 delay: 0.24,
                 ease: EASE_CINEMATIC,
               }}
-              className="mt-5 sm:mt-6 text-base sm:text-lg md:text-xl font-normal text-white/90 leading-relaxed max-w-2xl"
+              className="mt-5 sm:mt-6 text-lg sm:text-xl md:text-2xl lg:text-[26px] font-bold text-white leading-[1.45] max-w-[840px]"
             >
               {activeSlide.description}
             </motion.p>
@@ -293,7 +281,7 @@ export default function HeroSlider() {
                 <button
                   type="button"
                   onClick={() => handleCtaClick(activeSlide.cta.href)}
-                  className="inline-flex items-center justify-center bg-[#D51F2A] hover:bg-[#B51822] text-white text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] px-7 sm:px-8 py-3.5 rounded-[2px] transition-colors duration-200"
+                  className="inline-flex items-center justify-center bg-[#D51F2A] hover:bg-[#B51822] text-white text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] px-7 sm:px-8 py-3.5 rounded-[2px] transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
                 >
                   {activeSlide.cta.label}
                 </button>
@@ -309,7 +297,7 @@ export default function HeroSlider() {
                       )
                     )
                   }
-                  className="inline-flex items-center justify-center bg-white/10 hover:bg-white hover:text-[#123D70] text-white border border-white/70 text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] px-7 sm:px-8 py-3.5 rounded-[2px] transition-colors duration-200 backdrop-blur-sm"
+                  className="inline-flex items-center justify-center bg-white hover:bg-[#123D70] text-[#123D70] hover:text-white border border-white text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] px-7 sm:px-8 py-3.5 rounded-[2px] transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
                 >
                   {activeSlide.secondaryActionLabel}
                 </button>
@@ -324,9 +312,9 @@ export default function HeroSlider() {
         type="button"
         onClick={handlePrev}
         aria-label="Previous slide"
-        className="hidden sm:inline-flex items-center justify-center absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 text-white/80 hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-white"
+        className="hidden sm:inline-flex items-center justify-center absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-30 w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-white text-[#123D70] border border-[#D51F2A]/50 hover:bg-[#D51F2A] hover:text-white hover:border-[#D51F2A] shadow-md transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[#D51F2A]"
       >
-        <ChevronLeft className="w-8 h-8 stroke-[1.5]" aria-hidden="true" />
+        <ChevronLeft className="w-6 h-6 lg:w-7 lg:h-7 stroke-[2.2]" aria-hidden="true" />
       </button>
 
       {/* Right Arrow */}
@@ -334,28 +322,28 @@ export default function HeroSlider() {
         type="button"
         onClick={handleNext}
         aria-label="Next slide"
-        className="hidden sm:inline-flex items-center justify-center absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 text-white/80 hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-white"
+        className="hidden sm:inline-flex items-center justify-center absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-30 w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-white text-[#123D70] border border-[#D51F2A]/50 hover:bg-[#D51F2A] hover:text-white hover:border-[#D51F2A] shadow-md transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[#D51F2A]"
       >
-        <ChevronRight className="w-8 h-8 stroke-[1.5]" aria-hidden="true" />
+        <ChevronRight className="w-6 h-6 lg:w-7 lg:h-7 stroke-[2.2]" aria-hidden="true" />
       </button>
 
       {/* Mobile Arrows */}
-      <div className="sm:hidden absolute inset-x-3 top-1/2 -translate-y-1/2 z-20 flex items-center justify-between pointer-events-none">
+      <div className="sm:hidden absolute inset-x-3 top-1/2 -translate-y-1/2 z-30 flex items-center justify-between pointer-events-none">
         <button
           type="button"
           onClick={handlePrev}
           aria-label="Previous slide"
-          className="pointer-events-auto w-9 h-9 inline-flex items-center justify-center rounded-full bg-black/40 text-white"
+          className="pointer-events-auto w-10 h-10 inline-flex items-center justify-center rounded-full bg-white text-[#123D70] border border-[#D51F2A]/50 hover:bg-[#D51F2A] hover:text-white hover:border-[#D51F2A] shadow-md transition-all duration-200"
         >
-          <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+          <ChevronLeft className="w-5 h-5 stroke-[2.2]" aria-hidden="true" />
         </button>
         <button
           type="button"
           onClick={handleNext}
           aria-label="Next slide"
-          className="pointer-events-auto w-9 h-9 inline-flex items-center justify-center rounded-full bg-black/40 text-white"
+          className="pointer-events-auto w-10 h-10 inline-flex items-center justify-center rounded-full bg-white text-[#123D70] border border-[#D51F2A]/50 hover:bg-[#D51F2A] hover:text-white hover:border-[#D51F2A] shadow-md transition-all duration-200"
         >
-          <ChevronRight className="w-5 h-5" aria-hidden="true" />
+          <ChevronRight className="w-5 h-5 stroke-[2.2]" aria-hidden="true" />
         </button>
       </div>
 
