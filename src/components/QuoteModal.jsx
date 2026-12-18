@@ -65,7 +65,7 @@ export default function QuoteModal({ isOpen, context, onClose }) {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
-            className="relative z-10 max-w-lg w-full bg-white border border-[#DCE2EB] rounded-sm overflow-hidden"
+            className="relative z-10 max-w-lg w-full bg-white border border-[#DCE2EB] rounded-2xl overflow-hidden shadow-2xl"
           >
             <div className="bg-[#123D70] text-white px-5 py-4 flex items-center justify-between border-b-2 border-[#D51F2A]">
               <div>
@@ -82,7 +82,7 @@ export default function QuoteModal({ isOpen, context, onClose }) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="w-8 h-8 inline-flex items-center justify-center border border-white/25 hover:border-white rounded-sm"
+                className="w-8 h-8 inline-flex items-center justify-center border border-white/25 hover:border-white rounded-lg"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -105,7 +105,7 @@ export default function QuoteModal({ isOpen, context, onClose }) {
                     value={form.name}
                     onChange={handleChange}
                     placeholder="Your name"
-                    className="w-full px-3.5 py-2.5 border border-[#DCE2EB] rounded-sm text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10"
+                    className="w-full px-3.5 py-2.5 border border-[#DCE2EB] rounded-xl text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10"
                   />
                 </div>
 
@@ -124,7 +124,7 @@ export default function QuoteModal({ isOpen, context, onClose }) {
                     value={form.phone}
                     onChange={handleChange}
                     placeholder="+91 9XXXXXXXXX"
-                    className="w-full px-3.5 py-2.5 border border-[#DCE2EB] rounded-sm text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10"
+                    className="w-full px-3.5 py-2.5 border border-[#DCE2EB] rounded-xl text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10"
                   />
                 </div>
               </div>
@@ -143,7 +143,7 @@ export default function QuoteModal({ isOpen, context, onClose }) {
                   value={form.email}
                   onChange={handleChange}
                   placeholder="you@company.com"
-                  className="w-full px-3.5 py-2.5 border border-[#DCE2EB] rounded-sm text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10"
+                  className="w-full px-3.5 py-2.5 border border-[#DCE2EB] rounded-xl text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10"
                 />
               </div>
 
@@ -161,21 +161,21 @@ export default function QuoteModal({ isOpen, context, onClose }) {
                   value={form.message}
                   onChange={handleChange}
                   placeholder="Share dimensions, grade, quantity..."
-                  className="w-full px-3.5 py-2.5 border border-[#DCE2EB] rounded-sm text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10 resize-y"
+                  className="w-full px-3.5 py-2.5 border border-[#DCE2EB] rounded-xl text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10 resize-y"
                 />
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <button
                   type="submit"
-                  className="flex-1 inline-flex items-center justify-center gap-2 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm font-extrabold px-5 py-3 rounded-[4px] transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-2 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm font-extrabold px-5 py-3 rounded-xl transition-colors"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />
                   <span>Send Quote Request</span>
                 </button>
                 <a
                   href={companyInfo.contact.phoneHref}
-                  className="inline-flex items-center justify-center gap-2 border border-[#123D70] text-[#123D70] hover:bg-[#123D70] hover:text-white text-sm font-extrabold px-5 py-3 rounded-[4px] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 border border-[#123D70] text-[#123D70] hover:bg-[#123D70] hover:text-white text-sm font-extrabold px-5 py-3 rounded-xl transition-colors"
                 >
                   <Phone className="w-4 h-4" aria-hidden="true" />
                   <span>Call</span>

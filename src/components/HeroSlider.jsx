@@ -281,7 +281,7 @@ export default function HeroSlider() {
                 <button
                   type="button"
                   onClick={() => handleCtaClick(activeSlide.cta.href)}
-                  className="inline-flex items-center justify-center bg-[#D51F2A] hover:bg-[#B51822] text-white text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] px-7 sm:px-8 py-3.5 rounded-[2px] transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
+                  className="inline-flex items-center justify-center bg-[#D51F2A] hover:bg-[#B51822] text-white text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] px-7 sm:px-8 py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
                 >
                   {activeSlide.cta.label}
                 </button>
@@ -297,7 +297,7 @@ export default function HeroSlider() {
                       )
                     )
                   }
-                  className="inline-flex items-center justify-center bg-white hover:bg-[#123D70] text-[#123D70] hover:text-white border border-white text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] px-7 sm:px-8 py-3.5 rounded-[2px] transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
+                  className="inline-flex items-center justify-center bg-white hover:bg-[#123D70] text-[#123D70] hover:text-white border border-white text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] px-7 sm:px-8 py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
                 >
                   {activeSlide.secondaryActionLabel}
                 </button>

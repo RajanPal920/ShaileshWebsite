@@ -181,7 +181,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={handleQuoteClick}
-                className="group hidden lg:inline-flex items-center gap-2.5 bg-[#D51F2A] hover:bg-[#123D70] text-white text-[15px] xl:text-[16px] font-bold tracking-wide px-5 sm:px-6 xl:px-7 py-3 xl:py-3.5 rounded-[4px] transition-all duration-200 hover:-translate-y-[1px] whitespace-nowrap"
+                className="group hidden lg:inline-flex items-center gap-2.5 bg-[#D51F2A] hover:bg-[#123D70] text-white text-[15px] xl:text-[16px] font-bold tracking-wide px-5 sm:px-6 xl:px-7 py-3 xl:py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-[1px] whitespace-nowrap shadow-sm"
               >
                 <span>Get a Quote</span>
                 <ArrowUpRight
@@ -334,7 +334,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={handleQuoteClick}
-                  className="flex items-center justify-center gap-2.5 w-full py-3.5 bg-[#D51F2A] hover:bg-[#B51822] text-white text-base font-bold rounded-[4px] transition-colors"
+                  className="flex items-center justify-center gap-2.5 w-full py-3.5 bg-[#D51F2A] hover:bg-[#B51822] text-white text-base font-bold rounded-xl transition-colors"
                 >
                   <span>Get a Quote</span>
                   <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
