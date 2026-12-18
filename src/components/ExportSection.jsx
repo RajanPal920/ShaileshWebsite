@@ -6,6 +6,7 @@ import {
   exportRegions,
 } from '../data/exportCountries';
 import CountryFlag from './CountryFlag';
+import exportBgImg from '../assets/images/export-bg.jpg';
 
 export default function ExportSection({ onOpenQuote }) {
   const [selectedRegion, setSelectedRegion] = useState('All Markets');
@@ -62,6 +63,15 @@ export default function ExportSection({ onOpenQuote }) {
           ))}
         </svg>
       </div>
+
+      {/* Background Logistics Image */}
+      <img
+        src={exportBgImg}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="absolute inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none select-none"
+      />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
