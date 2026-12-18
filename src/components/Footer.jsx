@@ -191,14 +191,9 @@ export default function Footer({ onOpenLegalModal }) {
             <span className="hidden sm:inline text-white/30" aria-hidden="true">
               |
             </span>
-            <a
-              href="https://sunmargindia.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-bold uppercase tracking-wider text-white hover:text-[#D51F2A] transition-colors"
-            >
+            <span className="font-bold uppercase tracking-wider text-white">
               SEO &amp; Design by SunMargIndia
-            </a>
+            </span>
           </div>
         </div>
       </div>

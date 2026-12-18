@@ -20,6 +20,12 @@ const NAV_ITEMS = [
       })),
     ],
   },
+  // {
+  //   label: "Material",
+  //   children: [
+  //     { label: 'All Materials', route: '/materials' },
+  //   ]
+  // },
   {
     label: 'Certificate',
     route: '/certificates',
@@ -90,7 +96,7 @@ export default function Navbar() {
           }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-[76px] sm:h-[88px] lg:h-[120px] gap-3 lg:gap-6">
+          <div className="flex items-center justify-between h-[76px] sm:h-[88px] lg:h-[115px] gap-3 lg:gap-6">
             {/* Logo — smaller on mobile, full size on desktop */}
             <Link
               to="/"
@@ -110,7 +116,7 @@ export default function Navbar() {
             {/* Desktop Navigation */}
             <nav
               aria-label="Primary navigation"
-              className="hidden lg:flex items-center gap-2 xl:gap-3"
+              className="hidden lg:flex items-center gap-3 xl:gap-1"
             >
               {NAV_ITEMS.map((item) => {
                 const isActive = isRouteActive(item.route);
@@ -127,7 +133,7 @@ export default function Navbar() {
                     <Link
                       to={item.route}
                       onClick={() => setOpenDropdown(null)}
-                      className={`relative px-3.5 py-2 rounded-xl font-display text-lg xl:text-xl font-black uppercase tracking-wide transition-colors duration-200 whitespace-nowrap inline-flex items-center gap-1 ${isActive
+                      className={`relative px-3.5 py-2 rounded-xl font-display text-lg xl:text-xl font-black uppercase tracking-wide transition-colors duration-200 whitespace-nowrap inline-flex items-center  ${isActive
                         ? 'text-[#123D70] hover:bg-[#D51F2A] hover:text-white'
                         : 'text-[#123D70]/90 hover:bg-[#D51F2A] hover:text-white'
                         }`}

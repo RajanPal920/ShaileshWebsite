@@ -232,7 +232,7 @@ export default function HeroSlider() {
                     <span
                       key={`${word}-${i}`}
                       className={
-                        isFirst ? 'text-white' : 'text-yellow-400'
+                        isFirst ? 'text-white' : 'text-[#0B2E59]'
                       }
                       style={{
                         textShadow: '0 1px 4px rgba(0,0,0,0.26)',

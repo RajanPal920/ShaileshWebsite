@@ -80,7 +80,7 @@ export default function Certificates() {
 
                     <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-black uppercase tracking-[-0.025em] leading-[1.05] text-white max-w-4xl">
                         {certificatesMeta.title.split(' ').slice(0, -1).join(' ')}{' '}
-                        <span className="text-yellow-400">
+                        <span className="text-sky-400">
                             {certificatesMeta.title.split(' ').slice(-1)[0]}
                         </span>
                     </h1>

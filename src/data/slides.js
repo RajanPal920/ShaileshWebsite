@@ -7,10 +7,10 @@ export const heroSlides = [
   {
     id: 'slide-01',
     indexLabel: '01',
-    category: 'Copper Manufacturing',
-    headline: 'Precision in Every Copper Detail',
+    category: 'Copper Profiles & Sections',
+    headline: 'Precision in Every Copper Profile',
     description:
-      'Quality-focused copper solutions designed for demanding industrial applications.',
+      'Seamless copper pipes, hexagonal bars, square rods, and flat sections engineered for industrial accuracy.',
     cta: {
       label: 'Explore Products',
       href: '/products',
@@ -26,10 +26,10 @@ export const heroSlides = [
   {
     id: 'slide-02',
     indexLabel: '02',
-    category: 'Copper Product Range',
+    category: 'Copper Tubes, Rods & Busbars',
     headline: 'Copper Products Built to Perform',
     description:
-      'Discover copper products crafted with attention to quality and precision.',
+      'High-conductivity copper tubes, solid rods, and precision flat busbars crafted for demanding applications.',
     cta: {
       label: 'View Our Products',
       href: '/products',
@@ -44,10 +44,10 @@ export const heroSlides = [
   {
     id: 'slide-03',
     indexLabel: '03',
-    category: 'Manufacturing Excellence',
-    headline: 'Strength Shaped Through Precision',
+    category: 'Copper Coils & HVAC Tubing',
+    headline: 'Pure Copper Coils Shaped to Standard',
     description:
-      'A commitment to consistent quality across every stage of production.',
+      'Bright-annealed seamless copper coils delivering consistent wall thickness for HVAC and refrigeration systems.',
     cta: {
       label: 'About Our Company',
       href: '/about',
@@ -62,10 +62,10 @@ export const heroSlides = [
   {
     id: 'slide-04',
     indexLabel: '04',
-    category: 'Industrial Applications',
-    headline: 'Connecting Industries Through Copper',
+    category: 'Seamless Copper Pipes',
+    headline: 'Reliable Copper Pipes for Global Industry',
     description:
-      'Copper solutions for a wide range of industrial requirements.',
+      'Precision-drawn seamless copper pipes stocked and dispatched for electrical, HVAC, medical, and industrial projects.',
     cta: {
       label: 'Contact Us',
       href: '/contact',

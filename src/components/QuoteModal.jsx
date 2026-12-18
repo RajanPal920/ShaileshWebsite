@@ -38,8 +38,8 @@ export default function QuoteModal({ isOpen, context, onClose }) {
       ].join('\n')
     );
 
-    const mailto = `mailto:info@shaileshpipefittings.com?subject=${subject}&body=${body}`;
-    window.location.href = mailto;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=info@shaileshpipefittings.com&su=${subject}&body=${body}`;
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
     onClose?.();
   };
 
@@ -104,7 +104,7 @@ export default function QuoteModal({ isOpen, context, onClose }) {
                     required
                     value={form.name}
                     onChange={handleChange}
-                    placeholder="Your name"
+                    placeholder="Enter Your Name"
                     className="w-full px-3.5 py-2.5 border border-[#DCE2EB] rounded-xl text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10"
                   />
                 </div>
@@ -142,7 +142,7 @@ export default function QuoteModal({ isOpen, context, onClose }) {
                   type="email"
                   value={form.email}
                   onChange={handleChange}
-                  placeholder="you@company.com"
+                  placeholder="Enter Your Email"
                   className="w-full px-3.5 py-2.5 border border-[#DCE2EB] rounded-xl text-sm text-[#172536] bg-white focus:outline-none focus:border-[#123D70] focus:ring-2 focus:ring-[#123D70]/10"
                 />
               </div>

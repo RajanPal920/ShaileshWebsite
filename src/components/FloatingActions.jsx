@@ -24,7 +24,7 @@ export default function FloatingActions() {
         href={companyInfo.contact.phoneHref}
         aria-label={`Call ${companyInfo.name} at ${companyInfo.contact.phoneDisplay}`}
         title="Call Now"
-        className="w-14 h-14 rounded-full bg-[#123D70] hover:bg-[#0B284D] text-white flex items-center justify-center border border-white/20 transition-all shadow-lg hover:scale-105 active:scale-95"
+        className="w-14 h-14 rounded-full bg-sky-500 hover:bg-sky-600 text-white flex items-center justify-center border border-white/20 transition-all shadow-lg hover:scale-105 active:scale-95"
       >
         <Phone className="w-7 h-7 shrink-0" aria-hidden="true" strokeWidth={2.2} />
       </a>
