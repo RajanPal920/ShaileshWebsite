@@ -60,7 +60,7 @@ export default function Certificates() {
                     </svg>
                 </div>
 
-                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
+                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 sm:py-36 lg:py-37">
                     <div className="mb-8">
                         <Link
                             to="/"
@@ -94,7 +94,7 @@ export default function Certificates() {
             {/* ── TRUST STRIP ───────────────────────────────────────── */}
             <section className="bg-[#F5F6F8] border-b border-[#DCE2EB]">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center sm:text-left">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center sm:text-left ">
                         {[
                             { icon: ShieldCheck, label: 'ISO 9001:2015 Certified' },
                             { icon: Award, label: 'Audited Quality Systems' },
@@ -105,7 +105,7 @@ export default function Certificates() {
                                 className="flex items-center justify-center sm:justify-start gap-2.5"
                             >
                                 <Icon className="w-4 h-4 text-[#D51F2A] shrink-0" aria-hidden="true" />
-                                <span className="text-sm font-semibold text-[#123D70]">
+                                <span className="text-sm font-extrabold text-[#123D70]">
                                     {label}
                                 </span>
                             </div>
