@@ -125,7 +125,7 @@ export default function Certificates() {
                             </span>
                         </div>
                         <h2 className="font-display text-3xl sm:text-4xl font-black uppercase tracking-[-0.02em] text-[#123D70] leading-[1.1]">
-                            Our Certifications
+                            Our <span className="text-[#D51F2A]">Certifications</span>
                         </h2>
                         <p className="mt-3 text-base text-[#4A5B70] leading-relaxed">
                             View or download each certificate below. For additional

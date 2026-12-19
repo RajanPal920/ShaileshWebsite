@@ -27,7 +27,7 @@ export default function CTASection({ onOpenQuote }) {
             </div>
 
             <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.65rem] font-black uppercase tracking-[-0.025em] leading-[1.05] text-white">
-              Looking for Reliable Copper Solutions?
+              Looking for Reliable <span className="text-[#D51F2A]">Copper Solutions?</span>
             </h2>
 
             <p className="mt-4 text-base sm:text-lg text-[#DCE5F0] leading-relaxed max-w-xl">

@@ -238,7 +238,7 @@ export default function About() {
                             </span>
                         </div>
                         <h2 className="font-display text-3xl sm:text-4xl font-black uppercase tracking-[-0.02em] text-[#123D70] leading-[1.1]">
-                            Who We Are
+                            Who <span className="text-[#D51F2A]">We Are</span>
                         </h2>
                         <p className="mt-5 text-base text-[#4A5B70] leading-relaxed">
                             Shailesh Copper Industries is an ISO 9001:2015 certified manufacturer
@@ -322,7 +322,7 @@ export default function About() {
                             </span>
                         </div>
                         <h2 className="font-display text-3xl sm:text-4xl font-black uppercase tracking-[-0.02em] text-[#123D70] leading-[1.1]">
-                            Mission, Vision & Values
+                            Mission, Vision & <span className="text-[#D51F2A]">Values</span>
                         </h2>
                     </div>
 
@@ -356,7 +356,7 @@ export default function About() {
                             </span>
                         </div>
                         <h2 className="font-display text-3xl sm:text-4xl font-black uppercase tracking-[-0.02em] text-[#123D70] leading-[1.1]">
-                            Built for Industrial Precision
+                            Built for <span className="text-[#D51F2A]">Industrial Precision</span>
                         </h2>
                         <p className="mt-5 text-base text-[#4A5B70] leading-relaxed">
                             Our production lines are engineered for dimensional accuracy, surface
@@ -409,7 +409,7 @@ export default function About() {
                             </span>
                         </div>
                         <h2 className="font-display text-3xl sm:text-4xl font-black uppercase tracking-[-0.02em] text-white leading-[1.1]">
-                            Reliable Copper, Delivered Right
+                            Reliable Copper, <span className="text-[#D51F2A]">Delivered Right</span>
                         </h2>
                     </div>
 

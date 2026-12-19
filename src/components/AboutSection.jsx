@@ -77,7 +77,7 @@ export default function AboutSection({ onOpenQuote }) {
             </div>
 
             <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.65rem] font-black uppercase tracking-[-0.025em] text-[#123D70] leading-[1.05]">
-              Excellence in Copper Manufacturing
+              Excellence in <span className="text-[#D51F2A]">Copper Manufacturing</span>
             </h2>
 
             <p className="mt-5 text-base sm:text-[17px] text-[#172536] leading-relaxed font-medium">

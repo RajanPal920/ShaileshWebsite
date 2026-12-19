@@ -75,7 +75,7 @@ export default function WhyChooseUs() {
             </span>
           </div>
           <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.65rem] font-black uppercase tracking-[-0.025em] text-[#123D70] leading-[1.05]">
-            Why Choose Shailesh Copper Industries?
+            Why Choose Shailesh <span className="text-[#D51F2A]">Copper Industries?</span>
           </h2>
         </div>
 

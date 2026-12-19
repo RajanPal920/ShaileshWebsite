@@ -35,7 +35,7 @@ export default function ProductsSection() {
               </span>
             </div>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] xl:text-[3.85rem] font-black uppercase tracking-[-0.025em] text-[#123D70] leading-[1.05]">
-              Our Products
+              Our <span className="text-[#D51F2A]">Products</span>
             </h2>
             <p className="mt-3 text-base sm:text-lg text-[#4A5B70] leading-relaxed">
               Reliable Copper Solutions Engineered for Industrial Excellence.

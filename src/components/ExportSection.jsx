@@ -84,7 +84,7 @@ export default function ExportSection({ onOpenQuote }) {
               </span>
             </div>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.65rem] font-black uppercase tracking-[-0.025em] text-white leading-[1.05]">
-              Connecting Copper Solutions to Global Markets
+              Connecting Copper Solutions to <span className="text-[#D51F2A]">Global Markets</span>
             </h2>
             <p className="mt-3 text-base text-[#C7D4E5] max-w-2xl leading-relaxed">
               Structured export showcase spanning 5 continents from our manufacturing facility in Ahmedabad, India.
