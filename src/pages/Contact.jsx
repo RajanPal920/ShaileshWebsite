@@ -36,10 +36,10 @@ const ADDRESS_LINES = [
 ];
 
 const MAP_EMBED_URL =
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3773.3354077876384!2d72.82226829999999!3d18.960789000000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7cf980220c723%3A0x9cff980bb893cfd8!2sSHAILESH%20PIPE%20FITTINGS!5e0!3m2!1sen!2sin!4v1797332582828!5m2!1sen!2sin';
+    'https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d459.02518653408663!2d72.6246364!3d23.0163729!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e0!3m2!1sen!2sin!4v1797654949917!5m2!1sen!2sin';
 
 const MAP_DIRECTIONS_URL =
-    'https://www.google.com/maps/dir/?api=1&destination=SHAILESH%20PIPE%20FITTINGS%2C%20Chakudia%20Mahadev%20Road%2C%20Rakhial%2C%20Ahmedabad%2C%20Gujarat%20380023';
+    'https://www.google.com/maps/place//@23.0163729,72.6246364,20z/data=!3m1!4b1!4m6!1m5!3m4!2zMjPCsDAwJzU4LjYiTiA3MsKwMzcnMjkuNCJF!8m2!3d23.0162778!4d72.6248333?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D';
 
 export default function Contact() {
     const [form, setForm] = useState({
@@ -244,7 +244,7 @@ export default function Contact() {
                             </span>
                         </div>
                         <h2 className="font-display text-3xl sm:text-4xl font-black uppercase tracking-[-0.02em] text-[#123D70] leading-[1.1]">
-                            Request a Quotation
+                            <span className='text-red-600'> Request </span>a Quotation
                         </h2>
 
 
@@ -471,7 +471,7 @@ export default function Contact() {
                             </div>
 
                             <h3 className="font-display text-xl font-black uppercase tracking-tight text-[#123D70]">
-                                Shailesh Copper Industries
+                                Shailesh  <span className='text-red-600'>Copper Industries</span>
                             </h3>
 
                             <div className="mt-5 space-y-4">
@@ -570,7 +570,7 @@ export default function Contact() {
                                 </span>
                             </div>
                             <h2 className="font-display text-2xl sm:text-3xl font-black uppercase tracking-[-0.02em] text-[#123D70]">
-                                Find Us on Map
+                                Find Us on  <span className='text-red-600'>Map</span>
                             </h2>
                         </div>
 
@@ -605,7 +605,7 @@ export default function Contact() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
                     <div>
                         <h2 className="font-display text-2xl sm:text-3xl font-black uppercase tracking-[-0.02em] leading-[1.1]">
-                            Prefer to Talk Directly?
+                            Prefer to  <span className='text-red-600'>Talk Directly?</span>
                         </h2>
                         <p className="mt-2 text-sm sm:text-base text-[#C7D4E5] max-w-2xl">
                             Our sales team is available during business hours for immediate

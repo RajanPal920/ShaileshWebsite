@@ -435,7 +435,7 @@ export default function About() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
                     <div>
                         <h2 className="font-display text-2xl sm:text-3xl font-black uppercase tracking-[-0.02em] leading-[1.1]">
-                            Ready to Discuss Your Copper Requirements?
+                            Ready to Discuss Your <span className='text-red-600'>Copper Requirements?</span>
                         </h2>
                         <p className="mt-2 text-sm sm:text-base text-[#C7D4E5] max-w-2xl">
                             Share your specifications, quantities, or drawings — our team will

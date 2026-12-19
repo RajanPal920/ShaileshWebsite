@@ -148,12 +148,12 @@ export default function Certificates() {
                                     delay: prefersReducedMotion ? 0 : Math.min(idx * 0.06, 0.3),
                                     ease: [0.22, 1, 0.36, 1],
                                 }}
-                                className="group border border-[#DCE2EB] hover:border-[#123D70] bg-white rounded-sm overflow-hidden transition-colors duration-300 flex flex-col"
+                                className="group border border-[#DCE2EB] hover:border-[#123D70] bg-white rounded-2xl overflow-hidden transition-all duration-300 flex flex-col shadow-sm hover:shadow-md"
                             >
                                 {/* Document Preview Header */}
                                 <div className="relative bg-[#F5F6F8] border-b border-[#DCE2EB] px-6 py-5 flex items-start justify-between gap-4">
                                     <div className="flex items-start gap-3.5">
-                                        <div className="w-11 h-11 flex items-center justify-center bg-[#123D70] rounded-sm shrink-0">
+                                        <div className="w-11 h-11 flex items-center justify-center bg-[#123D70] rounded-xl shrink-0">
                                             <FileText className="w-5 h-5 text-white" aria-hidden="true" />
                                         </div>
                                         <div>
@@ -168,7 +168,7 @@ export default function Certificates() {
                                             </p>
                                         </div>
                                     </div>
-                                    <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-1 bg-white border border-[#DCE2EB] text-[#123D70] rounded-sm shrink-0">
+                                    <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold uppercase tracking-wider px-2.5 py-1 bg-white border border-[#DCE2EB] text-[#123D70] rounded-md shrink-0">
                                         <CheckCircle2 className="w-3 h-3 text-[#25D366]" />
                                         {cert.status}
                                     </span>
@@ -186,7 +186,7 @@ export default function Certificates() {
                                             {cert.scope.map((s) => (
                                                 <span
                                                     key={s}
-                                                    className="text-[11px] font-medium px-2.5 py-1 rounded-sm border border-[#DCE2EB] text-[#172536] bg-[#F5F6F8]"
+                                                    className="text-[11px] font-medium px-2.5 py-1 rounded-md border border-[#DCE2EB] text-[#172536] bg-[#F5F6F8]"
                                                 >
                                                     {s}
                                                 </span>
@@ -220,7 +220,7 @@ export default function Certificates() {
                                             href={cert.fileUrl}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-2 bg-[#123D70] hover:bg-[#0B284D] text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-[3px] transition-colors"
+                                            className="inline-flex items-center gap-2 bg-[#123D70] hover:bg-[#0B284D] text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl transition-colors"
                                         >
                                             <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                                             <span>View PDF</span>
@@ -229,7 +229,7 @@ export default function Certificates() {
                                         <a
                                             href={cert.fileUrl}
                                             download
-                                            className="inline-flex items-center gap-2 border border-[#123D70] text-[#123D70] hover:bg-[#123D70] hover:text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-[3px] transition-colors"
+                                            className="inline-flex items-center gap-2 border border-[#123D70] text-[#123D70] hover:bg-[#123D70] hover:text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl transition-colors"
                                         >
                                             <Download className="w-3.5 h-3.5" aria-hidden="true" />
                                             <span>Download</span>
@@ -272,7 +272,7 @@ export default function Certificates() {
 
                     <Link
                         to="/contact"
-                        className="inline-flex items-center gap-2 bg-[#123D70] hover:bg-[#0B284D] text-white text-sm font-bold px-6 py-3.5 rounded-[4px] transition-colors shrink-0"
+                        className="inline-flex items-center gap-2 bg-[#123D70] hover:bg-[#0B284D] text-white text-sm font-bold px-6 py-3.5 rounded-xl transition-colors shrink-0 shadow-sm"
                     >
                         <span>Request Documentation</span>
                         <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -285,7 +285,7 @@ export default function Certificates() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
                     <div>
                         <h2 className="font-display text-2xl sm:text-3xl font-black uppercase tracking-[-0.02em] leading-[1.1]">
-                            Discuss Your Compliance Requirements
+                            Discuss Your <span className='text-red-600'>Compliance Requirements</span>
                         </h2>
                         <p className="mt-2 text-sm sm:text-base text-[#C7D4E5] max-w-2xl">
                             Our team is ready to assist with certification details and export
@@ -296,14 +296,14 @@ export default function Certificates() {
                     <div className="flex flex-col sm:flex-row gap-3 shrink-0">
                         <Link
                             to="/contact"
-                            className="inline-flex items-center justify-center gap-2 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm font-bold px-6 py-3.5 rounded-[4px] transition-colors"
+                            className="inline-flex items-center justify-center gap-2 bg-[#D51F2A] hover:bg-[#B51822] text-white text-sm font-bold px-6 py-3.5 rounded-xl transition-colors shadow-sm"
                         >
                             <span>Contact Us</span>
                             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                         </Link>
                         <a
                             href={companyInfo.contact.phoneHref}
-                            className="inline-flex items-center justify-center gap-2 border border-white/30 hover:border-white text-white text-sm font-bold px-6 py-3.5 rounded-[4px] transition-colors"
+                            className="inline-flex items-center justify-center gap-2 border border-white/30 hover:border-white text-white text-sm font-bold px-6 py-3.5 rounded-xl transition-colors"
                         >
                             <Phone className="w-4 h-4" aria-hidden="true" />
                             <span>{companyInfo.contact.phoneDisplay}</span>
@@ -325,7 +325,7 @@ export default function Certificates() {
                         className="fixed inset-0 bg-[#0B284D]/75"
                         aria-hidden="true"
                     />
-                    <div className="relative z-10 max-w-lg w-full bg-white border border-[#DCE2EB] rounded-sm overflow-hidden">
+                    <div className="relative z-10 max-w-lg w-full bg-white border border-[#DCE2EB] rounded-2xl overflow-hidden shadow-2xl">
                         <div className="bg-[#123D70] text-white px-6 py-4 flex items-center justify-between border-b-2 border-[#D51F2A]">
                             <div>
                                 <span className="font-mono text-[10px] uppercase tracking-wider text-[#DCE5F0]">
@@ -339,7 +339,7 @@ export default function Certificates() {
                                 type="button"
                                 onClick={() => setActiveCert(null)}
                                 aria-label="Close details"
-                                className="w-8 h-8 inline-flex items-center justify-center border border-white/25 hover:border-white rounded-sm"
+                                className="w-8 h-8 inline-flex items-center justify-center border border-white/25 hover:border-white rounded-lg"
                             >
                                 <X className="w-4 h-4" aria-hidden="true" />
                             </button>
@@ -377,7 +377,7 @@ export default function Certificates() {
                                     {activeCert.scope.map((s) => (
                                         <span
                                             key={s}
-                                            className="text-xs font-medium px-2.5 py-1 rounded-sm border border-[#DCE2EB] text-[#172536] bg-[#F5F6F8]"
+                                            className="text-xs font-medium px-2.5 py-1 rounded-md border border-[#DCE2EB] text-[#172536] bg-[#F5F6F8]"
                                         >
                                             {s}
                                         </span>
@@ -390,7 +390,7 @@ export default function Certificates() {
                                     href={activeCert.fileUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex-1 inline-flex items-center justify-center gap-2 bg-[#123D70] hover:bg-[#0B284D] text-white text-sm font-bold px-5 py-3 rounded-[4px] transition-colors"
+                                    className="flex-1 inline-flex items-center justify-center gap-2 bg-[#123D70] hover:bg-[#0B284D] text-white text-sm font-bold px-5 py-3 rounded-xl transition-colors"
                                 >
                                     <Eye className="w-4 h-4" />
                                     <span>View PDF</span>
@@ -398,7 +398,7 @@ export default function Certificates() {
                                 <a
                                     href={activeCert.fileUrl}
                                     download
-                                    className="flex-1 inline-flex items-center justify-center gap-2 border border-[#123D70] text-[#123D70] hover:bg-[#123D70] hover:text-white text-sm font-bold px-5 py-3 rounded-[4px] transition-colors"
+                                    className="flex-1 inline-flex items-center justify-center gap-2 border border-[#123D70] text-[#123D70] hover:bg-[#123D70] hover:text-white text-sm font-bold px-5 py-3 rounded-xl transition-colors"
                                 >
                                     <Download className="w-4 h-4" />
                                     <span>Download</span>
