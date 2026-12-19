@@ -38,7 +38,7 @@ export default function QuoteModal({ isOpen, context, onClose }) {
       ].join('\n')
     );
 
-    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=info@shaileshpipefittings.com&su=${subject}&body=${body}`;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=Info@shaileshcopperindustries.com&su=${subject}&body=${body}`;
     window.open(gmailUrl, '_blank', 'noopener,noreferrer');
     onClose?.();
   };

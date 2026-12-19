@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { companyInfo } from '../data/company';
 
-const TARGET_EMAIL = 'info@shaileshpipefittings.com';
+const TARGET_EMAIL = 'Info@shaileshcopperindustries.com';
 
 function WhatsAppIcon({ className = 'w-5 h-5' }) {
     return (
